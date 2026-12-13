@@ -1,0 +1,36 @@
+{
+  "kitVersion": "0.1.0",
+  "files": {
+    ".claude/settings.json": {
+      "mode": "seeded"
+    },
+    ".gdk/guard.mjs": {
+      "mode": "managed",
+      "sha256": "629a6742b6e7858362e9765280419799b8286bbecc2fc96fd8453582e3d9880a"
+    },
+    ".gdk/hooks/pre-commit": {
+      "mode": "managed",
+      "sha256": "d3f8db14a289f8ec489ca158197f3c82cf5f29b43dd1c4ce61afcca5272e1418"
+    },
+    ".gitattributes": {
+      "mode": "seeded"
+    },
+    ".gitignore": {
+      "mode": "seeded"
+    },
+    ".npmrc": {
+      "mode": "seeded"
+    },
+    "AGENTS.md": {
+      "mode": "block",
+      "sha256": "a31260ad9040e9835f482cfcb3fc4e9e3f19fc0b7e40e8ee3b9af3b474e51e6b"
+    },
+    "CLAUDE.md": {
+      "mode": "managed",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+    },
+    "docs/registers/debt.md": {
+      "mode": "seeded"
+    }
+  }
+}

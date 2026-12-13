@@ -1,0 +1,9 @@
+# Secrets: never commit real values. Commit .env.example with names only.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Kit checkout used by CI
+.gdk-kit/

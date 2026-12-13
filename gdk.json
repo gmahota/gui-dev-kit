@@ -1,0 +1,35 @@
+{
+  "kit": {
+    "version": "0.1.0",
+    "ref": "f65c0859c167d5e1dc29d8e605a48312209d29f7"
+  },
+  "project": {
+    "name": "gui-dev-kit",
+    "type": "cli",
+    "level": "mvp"
+  },
+  "ecosystems": [
+    "node"
+  ],
+  "modules": [
+    "agents",
+    "governance",
+    "supply-chain"
+  ],
+  "commands": {
+    "lint": "npm run lint",
+    "test": "npm run test"
+  },
+  "dependencies": {
+    "cooldownDays": 7,
+    "registries": [],
+    "exceptions": []
+  },
+  "protected": [
+    "gdk.json",
+    ".gdk/**",
+    ".github/**",
+    "AGENTS.md"
+  ],
+  "waivers": []
+}
