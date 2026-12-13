@@ -6,7 +6,7 @@
 ## Engineering rules (gui-dev-kit 0.1.0)
 
 Project: **gui-dev-kit** · type `cli` · maturity level `mvp` · stated in `gdk.json`.
-These rules apply to every contributor, human or AI agent. Rule ids (C1…) refer to the kit constitution: https://github.com/gmahota/gui-dev-kit/blob/991e42590a08153f20f5ecfed8fbebf0d6e1df65/docs/constitution.md
+These rules apply to every contributor, human or AI agent. Rule ids (C1…) refer to the kit constitution: https://github.com/gmahota/gui-dev-kit/blob/f65c0859c167d5e1dc29d8e605a48312209d29f7/docs/constitution.md
 
 **Before you say work is finished**
 
