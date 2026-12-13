@@ -1,0 +1,3 @@
+#!/bin/sh
+# Managed by gui-dev-kit. Enabled with: git config core.hooksPath .gdk/hooks
+exec node .gdk/guard.mjs staged
