@@ -1,6 +1,6 @@
 {
   "name": "gui-dev-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A personal software engineering framework: adaptive governance, supply-chain defaults and agent-neutral rules, verified by a dependency-free CLI.",
   "type": "module",
   "license": "MIT",

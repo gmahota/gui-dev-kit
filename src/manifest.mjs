@@ -65,6 +65,7 @@ export function validateManifest(m) {
   for (const [i, w] of (m.waivers ?? []).entries()) {
     need(w && typeof w.check === 'string' && typeof w.reason === 'string' && w.reason.trim().length >= 10 && isDate(w.expires), `waivers[${i}] needs check, reason (10+ chars) and expires (YYYY-MM-DD)`);
   }
+  need(m.delivery?.maxAttempts === undefined || (Number.isInteger(m.delivery.maxAttempts) && m.delivery.maxAttempts >= 1), 'delivery.maxAttempts must be a positive integer');
   need(m.protected === undefined || (Array.isArray(m.protected) && m.protected.every((p) => typeof p === 'string')), 'protected must be a list of glob strings');
   return errs;
 }

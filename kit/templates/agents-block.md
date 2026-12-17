@@ -30,7 +30,9 @@ These rules apply to every contributor, human or AI agent. Rule ids (C1…) refe
 
 **Working method** (C7, C8)
 
+- At the start of a session run `gdk next`: it says what is in progress, awaiting review, blocked, and next.
 {{method}}
-- You do not review your own work. Hand the task to a different agent, a fresh session or a human, with the evidence. (C8)
+- Criteria with `run:` are checked by `gdk task run <id>`, never ticked by hand. If it reports the same failure again, find the root cause before the next attempt; if the task becomes blocked, stop and report what you tried.
+- You do not review your own work. Hand the task to a different agent, a fresh session or a human, who approves with `gdk task review <id> --by <who>`. (C8)
 - When you stop mid-task, leave the state in the task file (done / next / open questions) so another agent or session can continue without this conversation.
 - State uncertainty. Do not invent APIs, versions or file contents: read the code or the official documentation, and say which you used. (C9)

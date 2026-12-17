@@ -5,13 +5,14 @@ import { requiredCommands, requiredDocs, severity } from './policy.mjs';
 import { plan } from './sync.mjs';
 import { read, exists, listFiles, parseFrontMatter, today, norm, KIT_VERSION } from './util.mjs';
 import { scanText, isSecretFile } from '../kit/runtime/guard.mjs';
+import { loadEvidence, parseCriteria } from './delivery.mjs';
 
 export const TODO_MARKER = 'gdk:todo';
 export const SHIMS = ['CLAUDE.md', 'GEMINI.md', '.github/copilot-instructions.md', '.cursorrules', '.windsurfrules', '.clinerules'];
 export const CI_FILES = ['.gitlab-ci.yml', 'azure-pipelines.yml', 'bitbucket-pipelines.yml', '.circleci/config.yml', 'Jenkinsfile', '.woodpecker.yml'];
 
 export const KINDS = {
-  task: { dir: 'docs/tasks', statuses: ['todo', 'doing', 'review', 'done', 'dropped'] },
+  task: { dir: 'docs/tasks', statuses: ['todo', 'doing', 'review', 'blocked', 'done', 'dropped'] },
   adr: { dir: 'docs/adr', statuses: ['proposed', 'accepted', 'superseded', 'rejected'] },
   spec: { dir: 'docs/specs', statuses: ['draft', 'approved', 'shipped', 'dropped'] },
   learning: { dir: 'docs/learnings', statuses: ['observed', 'proposed', 'adopted', 'rejected'] },
@@ -348,6 +349,53 @@ export const CHECKS = [
     error: 'production',
     run(ctx) {
       return records(ctx, 'adr').some((a) => a.data.status === 'accepted') ? [] : [f('no accepted ADR - record the main architectural choice (stack, data, hosting) with "gdk new adr"')];
+    },
+  },
+  {
+    id: 'work.evidence',
+    title: 'Ticked criteria that carry a command are backed by a passing recorded run, and approval is bound to that code',
+    module: 'governance',
+    warn: 'mvp',
+    run(ctx) {
+      const out = [];
+      for (const t of records(ctx, 'task').filter((x) => x.num && ['review', 'done'].includes(x.data.status))) {
+        const ev = loadEvidence(ctx.root, t.num);
+        const fps = new Set();
+        for (const c of parseCriteria(t.body).filter((x) => x.command && x.checked)) {
+          const run = ev.criteria[c.id]?.runs?.at(-1);
+          if (!run || run.exit !== 0) out.push(f(`${t.path}: "${c.text.slice(0, 60)}" is ticked but has no passing run on record - run "gdk task run ${t.num}" instead of ticking by hand`, t.path));
+          else fps.add(run.fingerprint);
+        }
+        if (t.data.status === 'done' && fps.size && t.data.reviewed && !fps.has(t.data.reviewed)) out.push(f(`${t.path}: approved on code ${t.data.reviewed}, but the evidence was recorded on other code - re-run and re-review`, t.path));
+      }
+      return out;
+    },
+  },
+  {
+    id: 'work.red-first',
+    title: 'Each executable criterion of a finished task was seen failing before it passed',
+    module: 'governance',
+    warn: 'production',
+    run(ctx) {
+      const out = [];
+      for (const t of records(ctx, 'task').filter((x) => x.num && x.data.status === 'done')) {
+        const ev = loadEvidence(ctx.root, t.num);
+        for (const c of parseCriteria(t.body).filter((x) => x.command)) {
+          if (ev.criteria[c.id] && !ev.criteria[c.id].everFailed) out.push(f(`${t.path}: "${c.text.slice(0, 60)}" never failed - a check that has only ever passed may not test anything. Run criteria before implementing`, t.path));
+        }
+      }
+      return out;
+    },
+  },
+  {
+    id: 'work.blocked',
+    title: 'Blocked tasks say why, so a human can decide',
+    module: 'governance',
+    warn: 'experimental',
+    run(ctx) {
+      return records(ctx, 'task')
+        .filter((t) => t.data.status === 'blocked' && (t.data.blocker ?? '').trim().length < 10)
+        .map((t) => f(`${t.path}: blocked without a reason - set "blocker:" to what was tried and what decision is needed`, t.path));
     },
   },
   {
