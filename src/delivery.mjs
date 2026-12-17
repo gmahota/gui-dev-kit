@@ -5,7 +5,8 @@
 // State lives in two places only: the task file (human-readable: boxes, status, blocker,
 // reviewer) and .gdk/evidence/<id>.json (machine-written runs). Nothing else is stored.
 import { createHash } from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { evaluateCommand, scanText } from '../kit/runtime/guard.mjs';
 import { git, listFiles, norm, parseFrontMatter, read, today, write } from './util.mjs';
@@ -38,20 +39,39 @@ export function parseCriteria(body) {
   return out;
 }
 
-/** Fingerprint of the code, ignoring the records this loop itself writes. */
+/**
+ * Fingerprint of the code: a hash of every project file's content, ignoring the records this loop
+ * itself writes. Content only - committing, branching or rebasing identical files keeps it, so
+ * evidence survives a commit. In git, unmodified files reuse the index's blob ids (no re-reading).
+ */
 export function fingerprint(root) {
-  const excluded = (f) => f.startsWith(`${TASK_DIR}/`) || f.startsWith(`${EVIDENCE_DIR}/`);
-  const h = createHash('sha256');
-  const head = git(root, ['rev-parse', '--verify', '--quiet', 'HEAD'])?.trim();
+  const excluded = (f) => f.startsWith(`${TASK_DIR}/`) || f.startsWith(`${EVIDENCE_DIR}/`) || f.startsWith('.gdk-kit/');
+  const blob = (f) => {
+    const content = read(root, f);
+    return content === null ? null : createHash('sha256').update(norm(content)).digest('hex');
+  };
+  const files = new Map();
   const top = git(root, ['rev-parse', '--show-toplevel'])?.trim();
-  if (head && top && path.resolve(top) === path.resolve(root)) {
-    h.update(head);
-    h.update(git(root, ['diff', 'HEAD', '--binary', '--', '.', `:(exclude)${TASK_DIR}`, `:(exclude)${EVIDENCE_DIR}`]) ?? '');
-    const untracked = (git(root, ['ls-files', '-z', '--others', '--exclude-standard']) ?? '').split('\0').filter((f) => f && !excluded(f)).sort();
-    for (const f of untracked) h.update(`${f}\0${read(root, f) ?? ''}\0`);
+  if (top && path.resolve(top) === path.resolve(root)) {
+    const z = (args) => (git(root, args) ?? '').split('\0').filter(Boolean);
+    for (const entry of z(['ls-files', '-z', '--stage'])) {
+      const tab = entry.indexOf('\t');
+      files.set(entry.slice(tab + 1), entry.slice(0, tab).split(' ')[1]);
+    }
+    // Modified and untracked files get the id git would give them once committed, so a commit
+    // of identical content does not change the fingerprint. Deleted files drop out.
+    const changed = [...new Set([...z(['diff', '-z', '--name-only']), ...z(['ls-files', '-z', '--others', '--exclude-standard'])])];
+    const present = changed.filter((f) => fs.existsSync(path.join(root, f)));
+    for (const f of changed) files.delete(f);
+    if (present.length) {
+      const ids = execFileSync('git', ['hash-object', '--stdin-paths'], { cwd: root, input: present.join('\n'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim().split('\n');
+      present.forEach((f, i) => files.set(f, ids[i]));
+    }
   } else {
-    for (const f of listFiles(root).filter((x) => !excluded(x)).sort()) h.update(`${f}\0${read(root, f) ?? ''}\0`);
+    for (const f of listFiles(root)) files.set(f, blob(f));
   }
+  const h = createHash('sha256');
+  for (const f of [...files.keys()].filter((x) => !excluded(x)).sort()) if (files.get(f) !== null) h.update(`${f}\0${files.get(f)}\0`);
   return h.digest('hex').slice(0, 16);
 }
 

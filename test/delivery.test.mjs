@@ -82,6 +82,20 @@ test('same error on new code is called out; exhausting the attempt budget blocks
   assert.equal(runChecks(root, m).results.filter((x) => x.id === 'work.blocked' && x.severity === 'warn').length, 0, 'the blocker reason satisfies work.blocked');
 });
 
+test('fingerprint follows content only: a commit, a deletion and the loop records behave as expected', () => {
+  const root = project(['- [ ] x `run: node -e "0"`']);
+  execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=t', 'commit', '-qm', 'base', '--allow-empty'], { cwd: root });
+  const before = fingerprint(root);
+  execFileSync('git', ['add', '-A'], { cwd: root });
+  execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=t', 'commit', '-qm', 'all'], { cwd: root });
+  assert.equal(fingerprint(root), before, 'committing identical content keeps the fingerprint');
+  write(root, '.gdk/evidence/0001.json', '{}');
+  write(root, 'docs/tasks/0001-demo.md', 'changed');
+  assert.equal(fingerprint(root), before, 'task records and evidence are not code');
+  fs.rmSync(path.join(root, 'feature.txt'));
+  assert.notEqual(fingerprint(root), before, 'deleting a file changes it');
+});
+
 test('signatures ignore times, durations, addresses and temp paths', () => {
   assert.equal(signature('fail at 2026-01-01T10:00:00Z in 12ms /tmp/abc/x 0xdeadbeef'), signature('fail at 2027-05-05T11:11:11Z in 99ms /tmp/zzz/x 0x1234'));
   assert.notEqual(signature('expected 1 got 2'), signature('expected 1 got 3'));
