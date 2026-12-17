@@ -127,9 +127,14 @@ export function editTask(text, { fields = {}, boxes = {} } = {}) {
   return lines.join('\n');
 }
 
+/** Appends an entry at the end of a `## heading` section (after any template comment). */
 const appendSection = (text, heading, entry) => {
-  const re = new RegExp(`(^## ${heading}\\n)`, 'm');
-  return re.test(text) ? text.replace(re, `$1\n${entry}\n`) : `${text.trimEnd()}\n\n## ${heading}\n\n${entry}\n`;
+  const start = text.search(new RegExp(`^## ${heading}\\n`, 'm'));
+  if (start === -1) return `${text.trimEnd()}\n\n## ${heading}\n\n${entry}\n`;
+  const after = start + heading.length + 4;
+  const next = text.slice(after).search(/^## /m);
+  const end = next === -1 ? text.length : after + next;
+  return `${text.slice(0, end).trimEnd()}\n${text.slice(0, end).trimEnd().endsWith(`## ${heading}`) ? '\n' : ''}${entry}\n${next === -1 ? '' : `\n${text.slice(end)}`}`;
 };
 
 const lastRun = (ev, id) => ev.criteria[id]?.runs?.at(-1) ?? null;
@@ -148,6 +153,15 @@ export function runTask(root, manifest, id, { force = null, runner = defaultRunn
 
   const fp = fingerprint(root);
   const ev = loadEvidence(root, task.num);
+  const notes = [];
+  if (ev.blocked) {
+    // The task was blocked and a human has since changed its status: that is the unblock decision.
+    // The budget starts again; the earlier attempts stay on record.
+    ev.history = [...(ev.history ?? []), { unblockedAt: new Date().toISOString(), attempts: ev.attempts.length, blocker: ev.blocked.reason }];
+    ev.attempts = [];
+    ev.blocked = null;
+    notes.push(`attempt budget reset after a human unblocked the task (unblock ${ev.history.length})`);
+  }
   const budget = manifest.delivery?.maxAttempts ?? DEFAULT_ATTEMPTS;
   const lines = [];
   const boxes = {};
@@ -178,7 +192,8 @@ export function runTask(root, manifest, id, { force = null, runner = defaultRunn
     ran++;
     const sig = r.exit === 0 ? null : signature(r.output);
     const entry = ev.criteria[c.id] ?? { text: c.text, command: c.command, everFailed: false, runs: [] };
-    if (sig && entry.runs.some((x) => x.signature === sig && x.fingerprint !== fp)) repeated++;
+    // Output-less failures all look alike, so they never count as "the same error".
+    if (sig && r.output.trim() && entry.runs.some((x) => x.signature === sig && x.fingerprint !== fp)) repeated++;
     entry.everFailed ||= r.exit !== 0;
     entry.runs = [...entry.runs, { at: new Date().toISOString(), fingerprint: fp, exit: r.exit, signature: sig, tail: redact(r.output).split('\n').slice(-15).join('\n'), ...(force ? { forced: force } : {}) }].slice(-KEEP_RUNS);
     ev.criteria[c.id] = entry;
@@ -192,20 +207,22 @@ export function runTask(root, manifest, id, { force = null, runner = defaultRunn
   for (const k of Object.keys(ev.criteria)) if (!live.has(k)) delete ev.criteria[k];
 
   // An attempt is a run on new code that still fails. Re-runs on the same code do not count.
-  if (ran && failed && !ev.attempts.some((a) => a.fingerprint === fp)) ev.attempts.push({ at: new Date().toISOString(), fingerprint: fp, failed });
-  saveEvidence(root, task.num, ev);
+  const newAttempt = ran > 0 && failed > 0 && !ev.attempts.some((a) => a.fingerprint === fp);
+  if (newAttempt) ev.attempts.push({ at: new Date().toISOString(), fingerprint: fp, failed });
 
   const fields = task.data.status === 'todo' ? { status: 'doing' } : {};
-  if (failed && ev.attempts.length >= budget) {
+  if (newAttempt && ev.attempts.length >= budget) {
     fields.status = 'blocked';
     fields.blocker = `attempt budget exhausted (${ev.attempts.length}/${budget}) - needs a human decision`;
+    ev.blocked = { at: new Date().toISOString(), reason: fields.blocker };
   }
+  saveEvidence(root, task.num, ev);
   let text = editTask(task.text, { fields, boxes });
   if (fields.status === 'blocked') text = appendSection(text, 'Handoff', `- ${today()} blocked after ${ev.attempts.length} failed attempts. Last failures are in ${EVIDENCE_DIR}/${task.num}.json.`);
   write(root, task.file, text);
 
   const manual = task.criteria.filter((c) => !c.command);
-  lines.unshift(`${task.file}  (code ${fp})`);
+  lines.unshift(`${task.file}  (code ${fp})`, ...notes.map((n) => `  note  ${n}`));
   if (repeated) lines.push(`\n${repeated} criterion/criteria failed with the same error as on earlier code: the last change did not address the cause. Find the root cause before another attempt.`);
   if (fields.status === 'blocked') {
     lines.push(`\nBLOCKED: ${fields.blocker}. Stop working on this task; report what was tried.`);
@@ -233,6 +250,7 @@ export function reviewTask(root, id, { by, changes = null } = {}) {
   if (!impl) return { code: EXIT.refused, lines: [`${task.file} has no implementer recorded - the implementer sets it before review`] };
   if (impl.toLowerCase() === by.trim().toLowerCase()) return { code: EXIT.refused, lines: [`${by} implemented this task and cannot review it. Hand it to a different person, agent or fresh session.`] };
 
+  if (task.data.status !== 'review') return { code: EXIT.refused, lines: [`${task.file} is "${task.data.status}", not "review" - the implementer hands it over by setting status: review`] };
   if (changes) {
     const text = appendSection(editTask(task.text, { fields: { status: 'doing' } }), 'Review', `- ${today()} ${by}: changes requested - ${changes}`);
     write(root, task.file, text);

@@ -38,13 +38,17 @@ An agent that reports "all tests pass" may be right, wrong, or describing a run 
 | After each change | `gdk task run 12` | Runs them again, ticks or unticks the boxes from the exit codes, records every run in `.gdk/evidence/0012.json` with a fingerprint of the code and a normalised error signature. |
 | Nothing changed | `gdk task run 12` | Refuses to re-run a failure on the same code (exit 3). `--force "<reason>"` overrides and keeps the reason. |
 | Same error again | | Says so: the last change did not touch the cause. |
-| Budget spent | | After `delivery.maxAttempts` failed attempts (default 5) the task becomes `blocked`, with the reason in the task. The agent stops and reports; a human decides. |
+| Budget spent | | After `delivery.maxAttempts` failed attempts (default 5) the task becomes `blocked`, with the reason in the task. The agent stops and reports; a human decides, and unblocks by setting `status: doing`, which starts a fresh budget (earlier attempts stay on record). |
 | Hand over | status `review` | Manual criteria are left for the reviewer. |
-| Review | `gdk task review 12 --by human:ana` | Refuses the implementer, any criterion without a passing run on the *current* code, and unticked manual criteria. On approval writes `reviewer`, `reviewed: <fingerprint>` and `status: done`. |
+| Review | `gdk task review 12 --by human:ana` | Only for a task in `review`. Refuses the implementer, any criterion without a passing run on the *current* code, and unticked manual criteria. On approval writes `reviewer`, `reviewed: <fingerprint>` and `status: done`. |
 
 Exit codes are stable (0 pass, 1 fail, 2 usage, 3 refused, 4 blocked), so any agent, script or CI job can drive the loop. Criterion commands pass through the guard before running, because nobody is asked: a command the guard would refuse or ask about is not run. Recorded output is redacted.
 
-What this does not prove: that the criteria are the right ones, or that the reviewer looked carefully. Writing good criteria is the plan's job; judging them is the reviewer's.
+What this does not prove:
+
+- That the criteria are the right ones, or that the reviewer looked carefully. Writing good criteria is the plan's job; judging them is the reviewer's.
+- That a command tests anything. A test filter that matches no test can exit 0 (some runners do). Running criteria before implementing exposes this: such a criterion never fails, and `work.red-first` points at it. Prefer commands that fail when nothing ran.
+- That the records are untouched. The evidence file and the `--by` name are trusted like any other file in the repository: changing a criterion's command discards its old evidence, and a hand-edited ledger is visible only in the diff. Review the diff of `.gdk/evidence/` and of the criteria like code.
 
 Deliberately left out: an agent-specific hook that keeps the agent working until every task is done. It is convenient, but it ties the loop to one vendor's hook semantics, and the stop rules above already give any agent a deterministic answer to "should I continue?".
 

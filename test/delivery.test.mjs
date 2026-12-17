@@ -19,7 +19,9 @@ function project(criteria, { implementer = 'agent-a', status = 'todo' } = {}) {
   write(root, 'docs/tasks/0001-demo.md', `---\nid: 0001\ntitle: Demo\nstatus: ${status}\nimplementer: ${implementer}\nreviewer:\n---\n\n# Demo\n\n## Acceptance criteria\n\n${criteria.join('\n')}\n\n## Evidence\n\n## Review\n\n## Handoff\n`);
   return root;
 }
-const ON = 'node -e "process.exit(require(\'fs\').readFileSync(\'feature.txt\',\'utf8\').trim()===\'on\'?0:1)"';
+// Fails with a stable message while feature.txt does not say "on".
+const ON = 'node -e "if(require(\'fs\').readFileSync(\'feature.txt\',\'utf8\').trim()!==\'on\'){console.error(\'feature is off\');process.exit(1)}"';
+const setStatus = (root, s) => write(root, 'docs/tasks/0001-demo.md', read(root, 'docs/tasks/0001-demo.md').replace(/^status: .*$/m, `status: ${s}`));
 const task = (root) => findTask(root, 1);
 const NEW = ['work.evidence', 'work.red-first', 'work.blocked'];
 const status = (root) => task(root).data.status;
@@ -79,6 +81,17 @@ test('same error on new code is called out; exhausting the attempt budget blocks
   assert.match(task(root).data.blocker, /budget exhausted \(3\/3\)/);
   assert.match(read(root, 'docs/tasks/0001-demo.md'), /## Handoff\n\n- \d{4}-\d{2}-\d{2} blocked after 3/);
   assert.equal(runTask(root, m, 1).code, EXIT.blocked, 'a blocked task stays blocked until a human changes it');
+
+  // The human unblocks it as the message says: the budget starts again instead of re-blocking.
+  setStatus(root, 'doing');
+  const again = runTask(root, m, 1, { force: 'human unblocked after reviewing the approach' });
+  assert.equal(again.code, EXIT.fail, again.lines.join('\n'));
+  assert.match(again.lines.join('\n'), /budget reset after a human unblocked/);
+  assert.equal(status(root), 'doing');
+  assert.equal(loadEvidence(root, '0001').history.length, 1);
+  write(root, 'other.txt', '3');
+  assert.equal(runTask(root, m, 1).code, EXIT.fail, 'second attempt after unblock is still within budget');
+  assert.equal((read(root, 'docs/tasks/0001-demo.md').match(/blocked after/g) ?? []).length, 1, 'no duplicate handoff lines');
   assert.equal(runChecks(root, m).results.filter((x) => x.id === 'work.blocked' && x.severity === 'warn').length, 0, 'the blocker reason satisfies work.blocked');
 });
 
@@ -94,6 +107,13 @@ test('fingerprint follows content only: a commit, a deletion and the loop record
   assert.equal(fingerprint(root), before, 'task records and evidence are not code');
   fs.rmSync(path.join(root, 'feature.txt'));
   assert.notEqual(fingerprint(root), before, 'deleting a file changes it');
+});
+
+test('failures without output are never reported as the same error', () => {
+  const root = project(['- [ ] silent `run: node -e "process.exit(1)"`']);
+  runTask(root, manifest(), 1);
+  write(root, 'other.txt', '1');
+  assert.doesNotMatch(runTask(root, manifest(), 1).lines.join('\n'), /same error/);
 });
 
 test('signatures ignore times, durations, addresses and temp paths', () => {
@@ -116,34 +136,47 @@ test('evidence output is redacted', () => {
   assert.ok(!read(root, '.gdk/evidence/0001.json').includes('ghp_'));
 });
 
-test('review: independent, on current evidence, with manual criteria attested, bound to the code', () => {
-  const root = project([`- [ ] feature is on \`run: ${ON}\``, '- [ ] reads well (manual)']);
+test('review: each refusal on its own, then approval bound to the code', () => {
+  const root = project([`- [ ] feature is on \`run: ${ON}\``, '- [x] reads well (manual)']);
+  const why = (by = 'human:ana') => reviewTask(root, 1, { by }).lines.join('\n');
+
+  setStatus(root, 'review');
+  assert.match(why(), /never run/, 'a criterion with no run is refused');
+  setStatus(root, 'doing');
   runTask(root, manifest(), 1); // red first
+  setStatus(root, 'review');
+  assert.match(why(), /failing/, 'a failing criterion is refused');
+
   write(root, 'feature.txt', 'on\n');
+  setStatus(root, 'doing');
   runTask(root, manifest(), 1);
-
-  assert.equal(reviewTask(root, 1, { by: 'agent-a' }).code, EXIT.refused, 'implementer cannot review');
+  assert.match(why(), /not "review"/, 'no approval before handover');
+  setStatus(root, 'review');
   assert.equal(reviewTask(root, 1, {}).code, EXIT.usage);
-  const manual = reviewTask(root, 1, { by: 'human:ana' });
-  assert.equal(manual.code, EXIT.refused);
-  assert.match(manual.lines.join('\n'), /manual criterion not attested/);
+  assert.match(why('Agent-A'), /cannot review/, 'the implementer cannot review, whatever the case');
 
+  write(root, 'docs/tasks/0001-demo.md', read(root, 'docs/tasks/0001-demo.md').replace('- [x] reads well', '- [ ] reads well'));
+  assert.match(why(), /manual criterion not attested/);
   write(root, 'docs/tasks/0001-demo.md', read(root, 'docs/tasks/0001-demo.md').replace('- [ ] reads well', '- [x] reads well'));
-  write(root, 'feature.txt', 'on\n\n');
-  assert.match(reviewTask(root, 1, { by: 'human:ana' }).lines.join('\n'), /evidence is for other code/);
 
+  write(root, 'feature.txt', 'on\n\n');
+  assert.match(why(), /evidence is for other code/);
+  setStatus(root, 'doing');
   runTask(root, manifest(), 1);
+  setStatus(root, 'review');
+
   const ok = reviewTask(root, 1, { by: 'human:ana' });
   assert.equal(ok.code, EXIT.pass, ok.lines.join('\n'));
-  const { data } = parseFrontMatter(read(root, 'docs/tasks/0001-demo.md'));
+  const text = read(root, 'docs/tasks/0001-demo.md');
+  const { data } = parseFrontMatter(text);
   assert.deepEqual([data.status, data.reviewer, data.reviewed], ['done', 'human:ana', fingerprint(root)]);
+  assert.match(text, /## Review\n\n- \d{4}-\d{2}-\d{2} human:ana: approved on code [0-9a-f]{16}\n\n## Handoff/);
   assert.equal(runChecks(root, manifest('production')).results.filter((x) => NEW.includes(x.id) && x.severity !== 'pass').length, 0);
 
-  // Changes requested go back to doing with the note kept.
-  write(root, 'docs/tasks/0001-demo.md', read(root, 'docs/tasks/0001-demo.md').replace('status: done', 'status: review'));
+  setStatus(root, 'review');
   assert.equal(reviewTask(root, 1, { by: 'codex', changes: 'error message unclear' }).code, EXIT.fail);
   assert.equal(status(root), 'doing');
-  assert.match(read(root, 'docs/tasks/0001-demo.md'), /codex: changes requested - error message unclear/);
+  assert.match(read(root, 'docs/tasks/0001-demo.md'), /approved on code [0-9a-f]{16}\n- \d{4}-\d{2}-\d{2} codex: changes requested - error message unclear\n/, 'verdicts accumulate in order');
 });
 
 test('checks: hand-ticked criteria, stale approval and never-red criteria are flagged (advisory)', () => {
@@ -167,4 +200,10 @@ test('next: short resume summary', () => {
   assert.equal(r.status, 0, r.stderr);
   assert.ok(r.stdout.trim().split('\n').length <= 12);
   assert.match(r.stdout, /0001 Demo/);
+
+  const many = Array.from({ length: 20 }, (_, i) => ({ num: String(i).padStart(4, '0'), name: 'x', data: { status: i < 15 ? 'doing' : 'todo', title: `T${i}` }, body: '- [ ] a\n## Handoff\n\nnext: write the parser\n' }));
+  const lines = nextSummary(root, many);
+  assert.equal(lines.length, 12, 'capped at 12 lines');
+  assert.match(lines[0], /^in progress {2}0000 T0/);
+  assert.match(lines[1], /handoff: next: write the parser/);
 });
