@@ -35,4 +35,6 @@ Agents (and people) should not be the ones who declare a task done. A criterion 
 
 ## Review
 
+- 2026-12-17 claude-code:independent-review: changes requested - unblocking per the printed instruction (status: doing) re-blocks on the next run because attempts are never reset (delivery.mjs:199); review test cannot fail for implementer==reviewer, failing or never-run criteria (mutants of delivery.mjs:234/251/252 survive); silent failures all share the empty-output signature and are reported as 'same error'
+
 ## Handoff

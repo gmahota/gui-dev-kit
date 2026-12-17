@@ -5,6 +5,11 @@
       "at": "2026-12-17T07:41:26.062Z",
       "fingerprint": "bd4c424f3f20d53e",
       "failed": 8
+    },
+    {
+      "at": "2026-12-17T07:59:22.882Z",
+      "fingerprint": "9ed55dca764c4572",
+      "failed": 1
     }
   ],
   "criteria": {
@@ -33,6 +38,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ a failure is not re-run on unchanged code unless forced, and the reason is kept (1178.0039ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1345.8673\n"
+        },
+        {
+          "at": "2026-12-17T07:58:49.114Z",
+          "fingerprint": "9ed55dca764c4572",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ a failure is not re-run on unchanged code unless forced, and the reason is kept (1203.2634ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1374.0608\n"
         }
       ]
     },
@@ -61,6 +73,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ same error on new code is called out; exhausting the attempt budget blocks the task with a reason (1616.0828ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1776.511\n"
+        },
+        {
+          "at": "2026-12-17T07:58:52.053Z",
+          "fingerprint": "9ed55dca764c4572",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ same error on new code is called out; exhausting the attempt budget blocks the task with a reason (2563.8272ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2757.947\n"
         }
       ]
     },
@@ -89,6 +108,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ criterion commands go through the guard: refused or asking commands are not run (399.1591ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 566.206\n"
+        },
+        {
+          "at": "2026-12-17T07:58:52.805Z",
+          "fingerprint": "9ed55dca764c4572",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ criterion commands go through the guard: refused or asking commands are not run (398.2691ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 558.8681\n"
         }
       ]
     },
@@ -117,6 +143,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ review: independent, on current evidence, with manual criteria attested, bound to the code (2486.9904ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2643.1812\n"
+        },
+        {
+          "at": "2026-12-17T07:58:56.141Z",
+          "fingerprint": "9ed55dca764c4572",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ review: each refusal on its own, then approval bound to the code (2983.7904ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3142.7847\n"
         }
       ]
     },
@@ -145,6 +178,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ next: short resume summary (380.2317ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 546.9534\n"
+        },
+        {
+          "at": "2026-12-17T07:58:56.871Z",
+          "fingerprint": "9ed55dca764c4572",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ next: short resume summary (387.3274ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 549.0947\n"
         }
       ]
     },
@@ -173,6 +213,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ advisory first: checks added after 0.1.0 are never required in the version that introduces them (0.9159ms)\n✔ docs cannot drift from the code (2.3914ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 177.1302\n"
+        },
+        {
+          "at": "2026-12-17T07:58:57.218Z",
+          "fingerprint": "9ed55dca764c4572",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ advisory first: checks added after 0.1.0 are never required in the version that introduces them (0.8813ms)\n✔ docs cannot drift from the code (2.0172ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 165.0631\n"
         }
       ]
     },
@@ -201,6 +248,21 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ generated workflows obey the rules the kit enforces on others (188.8113ms)\n✔ advisory first: checks added after 0.1.0 are never required in the version that introduces them (0.1341ms)\n✔ docs cannot drift from the code (2.1725ms)\n✔ the kit holds itself to its own rules (862.5863ms)\nℹ tests 98\nℹ suites 0\nℹ pass 98\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 10723.6594\n\nverified: lint, test\n"
+        },
+        {
+          "at": "2026-12-17T07:59:22.882Z",
+          "fingerprint": "9ed55dca764c4572",
+          "exit": 1,
+          "signature": "e6dd534afbf4",
+          "tail": "      at TestContext.<anonymous> (file:///C:/GMM/source/gui-dev-kit/test/kit.test.mjs:79:16)\n      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)\n      at Test.run (node:internal/test_runner/test:1447:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)\n      at Test.postRun (node:internal/test_runner/test:1587:19) {\n    status: 128,\n    signal: null,\n    output: [ null, <Buffer >, <Buffer 77 61 72 6e 69 6e 67 3a 20 75 6e 61 62 6c 65 20 74 6f 20 61 63 63 65 73 73 20 27 48 3a 2f 2f 2e 67 69 74 63 6f 6e 66 69 67 27 3a 20 50 65 72 6d 69 73 ... 80 more bytes> ],\n    pid: 40792,\n    stdout: <Buffer >,\n    stderr: <Buffer 77 61 72 6e 69 6e 67 3a 20 75 6e 61 62 6c 65 20 74 6f 20 61 63 63 65 73 73 20 27 48 3a 2f 2f 2e 67 69 74 63 6f 6e 66 69 67 27 3a 20 50 65 72 6d 69 73 ... 80 more bytes>\n  }\n\ntest failed (exit 1). Passed before it: lint. Not run: none.\n"
+        },
+        {
+          "at": "2026-12-17T08:00:07.000Z",
+          "fingerprint": "9ed55dca764c4572",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ generated workflows obey the rules the kit enforces on others (237.4148ms)\n✔ advisory first: checks added after 0.1.0 are never required in the version that introduces them (0.1731ms)\n✔ docs cannot drift from the code (1.9394ms)\n✔ the kit holds itself to its own rules (380.6974ms)\nℹ tests 99\nℹ suites 0\nℹ pass 99\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 13552.6043\n\nverified: lint, test\n",
+          "forced": "transient environment failure: H: drive with the global git config was unreachable (git exit 128); code unchanged"
         }
       ]
     },
@@ -222,6 +284,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ task run records evidence against a fingerprint and drives the checkbox (1625.1821ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1780.4495\n"
+        },
+        {
+          "at": "2026-12-17T07:58:47.548Z",
+          "fingerprint": "9ed55dca764c4572",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ task run records evidence against a fingerprint and drives the checkbox (1665.1798ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1844.3286\n"
         }
       ]
     }
