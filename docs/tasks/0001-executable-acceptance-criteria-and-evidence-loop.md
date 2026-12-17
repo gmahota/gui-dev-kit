@@ -1,11 +1,12 @@
 ---
 id: 0001
 title: Executable acceptance criteria and evidence loop
-status: review
+status: done
 created: 2026-12-17
 spec:
 implementer: claude-code
-reviewer:
+reviewer: claude-code:independent-review-2
+reviewed: 9ed55dca764c4572
 ---
 
 # 0001 · Executable acceptance criteria and evidence loop
@@ -29,12 +30,13 @@ Agents (and people) should not be the ones who declare a task done. A criterion 
 - [x] `gdk next` prints a short resume summary any agent can read at the start of a session `run: node --test --test-name-pattern="next" test/delivery.test.mjs`
 - [x] New checks are advisory only in this version, as the changelog policy requires, and the docs and matrix match the code `run: node --test --test-name-pattern="docs cannot drift|advisory first" test/kit.test.mjs`
 - [x] The whole suite and the kit's own check pass `run: node bin/gdk.mjs verify`
-- [ ] Nothing in the repository names the reference project or any organisation it belongs to (checked by reading the diff)
+- [x] Nothing in the repository names the reference project or any organisation it belongs to (checked by reading the diff)
 
 ## Evidence
 
 ## Review
 
 - 2026-12-17 claude-code:independent-review: changes requested - unblocking per the printed instruction (status: doing) re-blocks on the next run because attempts are never reset (delivery.mjs:199); review test cannot fail for implementer==reviewer, failing or never-run criteria (mutants of delivery.mjs:234/251/252 survive); silent failures all share the empty-output signature and are reported as 'same error'
+- 2026-12-17 claude-code:independent-review-2: approved on code 9ed55dca764c4572
 
 ## Handoff
