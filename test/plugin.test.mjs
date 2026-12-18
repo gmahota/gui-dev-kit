@@ -22,7 +22,10 @@ const helpCommands = () => {
   return new Set([...help.matchAll(/^ {2}gdk ([a-z]+)(?: ([a-z]+))?/gm)].flatMap((m) => [m[1], m[2] ? `${m[1]} ${m[2]}` : null]).filter(Boolean));
 };
 // Every "gdk <word> [<word>]" in prose must be a real command (or a real subcommand pair).
-const mentionedCommands = (text) => [...text.replace(/gdk\.json|gdk:[a-z-]+|gdk\.mjs/g, '').matchAll(/\bgdk ([a-z]+)(?: (run|review|assess|audit)\b)?/g)].map((m) => (m[2] ? `${m[1]} ${m[2]}` : m[1]));
+// Commands that take a subcommand are checked as a pair, so "gdk task approve" fails.
+const WITH_SUBCOMMAND = new Set(['task', 'deps']);
+const mentionedCommands = (text) =>
+  [...text.replace(/gdk\.json|gdk:[a-z-]+|gdk\.mjs/g, '').matchAll(/\bgdk ([a-z]+)(?: ([a-z]+))?/g)].map((m) => (WITH_SUBCOMMAND.has(m[1]) && m[2] ? `${m[1]} ${m[2]}` : m[1]));
 
 test('manifest: plugin and marketplace are consistent with the package', () => {
   const plugin = json('.claude-plugin/plugin.json');
@@ -54,10 +57,12 @@ test('skills: valid front matter, real commands, existing files', () => {
     assert.ok(fields.description?.length > 40, `${name}: description too short to be chosen well`);
     for (const c of mentionedCommands(body)) assert.ok(commands.has(c), `${name}: "gdk ${c}" is not a command`);
     for (const m of body.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+)/g)) assert.ok(fs.existsSync(path.join(KIT_ROOT, m[1])), `${name}: ${m[1]} does not exist`);
+    // A variable lost while writing the file leaves a path at the filesystem root.
+    assert.ok(!/[`"]\/(?:CHANGELOG|bin|README|docs)\b/.test(body), `${name}: a path starts at the root, \${CLAUDE_PLUGIN_ROOT} was probably lost`);
   }
 });
 
-test('agent: the reviewer is independent and cannot rewrite the code', () => {
+test('agent: the reviewer has no Write, NotebookEdit or Agent tool, and records its verdict', () => {
   const { fields, body } = frontMatter(fs.readFileSync(path.join(KIT_ROOT, 'agents/reviewer.md'), 'utf8'));
   assert.equal(fields.name, 'reviewer');
   assert.ok(fields.description?.length > 40);

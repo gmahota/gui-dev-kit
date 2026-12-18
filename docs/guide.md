@@ -33,7 +33,7 @@ The plugin gives Claude Code:
 
 - `gdk` on the agent's PATH, with no npm install. In your own terminal you still need the command install above.
 - Skills for the kit's workflows, called as `/gui-dev-kit:<name>`: `setup` (adopt the kit in a project), `resume` (where things stand), `deliver` (a task through the evidence loop), `review` (hand a task to an independent reviewer), `dependency` (check a package before adding it) and `upgrade` (move a project to the installed kit version). Claude can choose `resume`, `deliver`, `review` and `dependency` on its own when they fit; `setup` and `upgrade` change files, so only you start them.
-- An agent, `gui-dev-kit:reviewer`, that reviews a task from a fresh context and records the verdict with `gdk task review`. It cannot create files, and its instructions limit its edits to ticking manual criteria in the task file; it does not fix what it finds.
+- An agent, `gui-dev-kit:reviewer`, that reviews a task from a fresh context and records the verdict with `gdk task review`. It has no Write tool, but it does have Bash and Edit, because it runs the project's commands, probes tests by changing a line and restoring it, and ticks manual criteria. That it leaves nothing else changed is an instruction, not a restriction: check `git status` after a review.
 
 The plugin has no hooks. The guard that warns agents before risky commands is installed in each project by `gdk init` and `gdk sync`, so it works the same with or without the plugin, and never runs twice.
 
