@@ -32,6 +32,12 @@ git clone https://github.com/gmahota/gui-dev-kit
 npm install --global ./gui-dev-kit        # puts "gdk" on your PATH (the kit has no dependencies to fetch)
 ```
 
+In Claude Code, the kit is also a plugin: `gdk` for the agent, skills for each workflow and an independent reviewer agent. See [the guide](docs/guide.md#as-a-claude-code-plugin).
+
+```
+/plugin install gui-dev-kit --marketplace gmahota/gui-dev-kit
+```
+
 In a new or existing project:
 
 ```

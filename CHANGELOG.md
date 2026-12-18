@@ -10,7 +10,9 @@ A check is introduced as advisory for at least one minor version before it is re
 
 ## Unreleased
 
-Documentation only; no change to the CLI or to project files.
+No change to the CLI or to the files the kit writes into projects.
+
+- **Claude Code plugin.** The repository is a plugin and its own marketplace (`/plugin marketplace add gmahota/gui-dev-kit`). It puts `gdk` on the agent's PATH through a POSIX launcher, `bin/gdk`, and adds six skills: setup, resume, deliver, review, dependency and upgrade. It also adds a `reviewer` agent for independent review. It has no hooks: the guard stays per project. The plugin version follows the package version.
 
 - `docs/guide.md`: a step-by-step user guide with troubleshooting and a full command reference.
 - `npm run docs` / `npm run docs:pdf`: one self-contained, print-ready HTML (and PDF where a Chromium-based browser exists), generated from the Markdown sources; not committed (ADR 0002).

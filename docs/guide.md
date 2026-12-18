@@ -4,7 +4,9 @@ How to use the kit day to day, from an empty folder to a project in production. 
 
 ## 1. Install
 
-You need Node.js 20 or newer and git. The kit has no dependencies to download.
+You need Node.js 20 or newer and git. The kit has no dependencies to download. There are two ways to get it, and you can have both.
+
+### As a command
 
 ```
 git clone https://github.com/gmahota/gui-dev-kit
@@ -12,9 +14,36 @@ npm install --global ./gui-dev-kit
 gdk --version
 ```
 
-The global install puts `gdk` on your PATH. If you prefer not to install anything, every command also works as `node <path-to-kit>/bin/gdk.mjs <command>`; CI uses it that way.
+The global install puts `gdk` on your PATH, for you and for any AI agent. If you prefer not to install anything, every command also works as `node <path-to-kit>/bin/gdk.mjs <command>`; CI uses it that way.
 
-To update the kit itself later, `git pull` in its folder. Projects do not change until you run `gdk upgrade` in them (see [section 9](#9-keep-the-kit-up-to-date)).
+To update it later, `git pull` in that folder.
+
+### As a Claude Code plugin
+
+The repository is also a Claude Code plugin marketplace. In Claude Code:
+
+```
+/plugin marketplace add gmahota/gui-dev-kit
+/plugin install gui-dev-kit@gui-dev-kit
+```
+
+From a terminal, the same is `claude plugin marketplace add gmahota/gui-dev-kit` and `claude plugin install gui-dev-kit@gui-dev-kit`. Start a new session, or run `/reload-plugins`, to load it.
+
+The plugin gives Claude Code:
+
+- `gdk` on the agent's PATH, with no npm install. In your own terminal you still need the command install above.
+- Skills for the kit's workflows, called as `/gui-dev-kit:<name>`: `setup` (adopt the kit in a project), `resume` (where things stand), `deliver` (a task through the evidence loop), `review` (hand a task to an independent reviewer), `dependency` (check a package before adding it) and `upgrade` (move a project to the installed kit version). Claude can choose `resume`, `deliver`, `review` and `dependency` on its own when they fit; `setup` and `upgrade` change files, so only you start them.
+- An agent, `gui-dev-kit:reviewer`, that reviews a task from a fresh context and records the verdict with `gdk task review`. It cannot create files, and its instructions limit its edits to ticking manual criteria in the task file; it does not fix what it finds.
+
+The plugin has no hooks. The guard that warns agents before risky commands is installed in each project by `gdk init` and `gdk sync`, so it works the same with or without the plugin, and never runs twice.
+
+**Update.** The plugin follows the kit's releases: it updates when the version in its manifest changes, not on every commit. Run `claude plugin marketplace update gui-dev-kit` to refresh the listing, then `claude plugin update gui-dev-kit@gui-dev-kit`, or use the **Installed** tab of `/plugin`. To update automatically, turn on auto-update for the `gui-dev-kit` marketplace in the **Marketplaces** tab of `/plugin`; it is off by default for marketplaces you add yourself.
+
+**Remove.** `claude plugin uninstall gui-dev-kit@gui-dev-kit`, then `claude plugin marketplace remove gui-dev-kit` if you no longer want the listing. Projects keep working: everything the kit puts in them is plain files.
+
+### Either way
+
+Updating the kit never changes your projects by itself. Each project moves when you run `gdk upgrade` in it (see [section 9](#9-keep-the-kit-up-to-date)).
 
 ## 2. Your first project
 
@@ -241,6 +270,8 @@ Agents read `AGENTS.md`; tell yours to start every session with `gdk next` (the 
 1. You, or a planning session, write the task and its criteria.
 2. An agent implements and runs `gdk task run` until the criteria pass.
 3. A different agent session, or you, reviews with `gdk task review`.
+
+With the Claude Code plugin these steps have shortcuts: `/gui-dev-kit:deliver <id>` for step 2 and `/gui-dev-kit:review <id>` for step 3, which hands the task to the `gui-dev-kit:reviewer` agent. Other agents follow the same steps from `AGENTS.md`.
 
 The guard warns agents before risky commands (printing secrets, installing packages, force-pushing). It is an early warning, not a wall: CI is what decides. See [working with AI agents](ai-engineering.md).
 
