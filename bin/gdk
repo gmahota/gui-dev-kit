@@ -1,0 +1,4 @@
+#!/bin/sh
+# Launcher for the gdk CLI. A Claude Code plugin puts bin/ on the Bash tool's PATH;
+# npm installs use bin/gdk.mjs directly (package.json "bin").
+exec node "$(dirname "$0")/gdk.mjs" "$@"
