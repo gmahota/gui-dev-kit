@@ -8,6 +8,14 @@ The kit follows semantic versioning, read from a project's point of view:
 
 A check is introduced as advisory for at least one minor version before it is required anywhere.
 
+## Unreleased
+
+Documentation only; no change to the CLI or to project files.
+
+- `docs/guide.md`: a step-by-step user guide with troubleshooting and a full command reference.
+- `npm run docs` / `npm run docs:pdf`: one self-contained, print-ready HTML (and PDF where a Chromium-based browser exists), generated from the Markdown sources; not committed (ADR 0002).
+- Tests keep the documentation honest: every CLI command appears in the guide, every relative link and heading anchor resolves, the built document contains every source in order.
+
 ## 0.2.0
 
 The evidence loop: criteria that a command can check are checked by the kit, not by whoever did the work.
