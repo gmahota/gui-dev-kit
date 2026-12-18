@@ -35,4 +35,6 @@ The kit documents its design well but has no practical guide, and no single docu
 
 ## Review
 
+- 2026-12-18 claude-code:independent-review: changes requested - guide sec.6 omits setting implementer: before review (review exits 3 'no implementer recorded'); build test does not catch links left external, a dropped document or missing cover version (mutations survive); renderer loses ordered-list start numbers (roadmap 7.,12. print as 1.) and **bold ** leaks in roadmap:42
+
 ## Handoff

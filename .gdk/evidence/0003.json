@@ -26,6 +26,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ guide covers every command the CLI lists (189.9215ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 426.8792\n"
+        },
+        {
+          "at": "2026-12-18T12:41:17.602Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ guide covers every command the CLI lists (289.6316ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 645.3943\n"
         }
       ]
     },
@@ -47,6 +54,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ links resolve: every relative link in README and docs points to an existing file and heading (22.0519ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 228.828\n"
+        },
+        {
+          "at": "2026-12-18T12:41:18.445Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ links resolve: every relative link in README and docs points to an existing file and heading (32.4668ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 355.4551\n"
         }
       ]
     },
@@ -68,6 +82,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ renderer: block and inline Markdown, escaping (3.6975ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 205.8657\n"
+        },
+        {
+          "at": "2026-12-18T12:41:19.138Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ renderer: block and inline Markdown, escaping (3.6738ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 350.6772\n"
         }
       ]
     },
@@ -89,6 +110,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ build: one self-contained document with cover, contents, every doc in order, internal links (203.0916ms)\n✔ build output is not committed, and the decision is an accepted ADR (1.6797ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 395.3036\n"
+        },
+        {
+          "at": "2026-12-18T12:41:19.868Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ build: one self-contained document with cover, contents, every doc in order, internal links (275.5856ms)\n✔ build output is not committed, and the decision is an accepted ADR (1.4524ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 506.7208\n"
         }
       ]
     },
@@ -107,6 +135,13 @@
         {
           "at": "2026-12-18T12:31:22.327Z",
           "fingerprint": "53426c16293436e6",
+          "exit": 0,
+          "signature": null,
+          "tail": "html: dist\\gui-dev-kit-docs.html\npdf:  dist\\gui-dev-kit-docs.pdf\n"
+        },
+        {
+          "at": "2026-12-18T12:41:24.899Z",
+          "fingerprint": "a0195256a9e3cc2e",
           "exit": 0,
           "signature": null,
           "tail": "html: dist\\gui-dev-kit-docs.html\npdf:  dist\\gui-dev-kit-docs.pdf\n"
@@ -131,6 +166,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ build output is not committed, and the decision is an accepted ADR (3.4918ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 166.0008\n"
+        },
+        {
+          "at": "2026-12-18T12:41:25.282Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ build output is not committed, and the decision is an accepted ADR (2.5858ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 177.9654\n"
         }
       ]
     },
@@ -152,6 +194,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ generated workflows obey the rules the kit enforces on others (246.453ms)\n✔ advisory first: checks added after 0.1.0 are never required in the version that introduces them (0.1726ms)\n✔ docs cannot drift from the code (2.3439ms)\n✔ the kit holds itself to its own rules (468.7299ms)\nℹ tests 104\nℹ suites 0\nℹ pass 104\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 16207.7884\n\nverified: lint, test\n"
+        },
+        {
+          "at": "2026-12-18T12:42:00.210Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ generated workflows obey the rules the kit enforces on others (237.221ms)\n✔ advisory first: checks added after 0.1.0 are never required in the version that introduces them (0.3046ms)\n✔ docs cannot drift from the code (3.0914ms)\n✔ the kit holds itself to its own rules (994.8215ms)\nℹ tests 104\nℹ suites 0\nℹ pass 104\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 29887.9607\n\nverified: lint, test\n"
         }
       ]
     }
