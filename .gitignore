@@ -7,3 +7,6 @@
 
 # Kit checkout used by CI
 .gdk-kit/
+
+# Generated documentation (npm run docs)
+/dist/

@@ -5,11 +5,23 @@
   "type": "module",
   "license": "MIT",
   "repository": "github:gmahota/gui-dev-kit",
-  "bin": { "gdk": "bin/gdk.mjs" },
-  "files": ["bin", "src", "kit", "docs", "CHANGELOG.md"],
-  "engines": { "node": ">=20" },
+  "bin": {
+    "gdk": "bin/gdk.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "kit",
+    "docs",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test",
-    "lint": "node --check bin/gdk.mjs && node scripts/lint.mjs"
+    "lint": "node --check bin/gdk.mjs && node scripts/lint.mjs",
+    "docs": "node scripts/build-docs.mjs",
+    "docs:pdf": "node scripts/build-docs.mjs --pdf"
   }
 }
