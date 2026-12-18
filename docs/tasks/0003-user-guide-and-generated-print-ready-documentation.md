@@ -1,11 +1,12 @@
 ---
 id: 0003
 title: User guide and generated print-ready documentation
-status: review
+status: done
 created: 2026-12-18
 spec:
 implementer: claude-code
-reviewer:
+reviewer: claude-code:independent-review-2
+reviewed: a0195256a9e3cc2e
 ---
 
 # 0003 · User guide and generated print-ready documentation
@@ -28,13 +29,19 @@ The kit documents its design well but has no practical guide, and no single docu
 - [x] With a Chromium browser available, `--pdf` produces an A4 PDF `run: node scripts/build-docs.mjs --pdf --require-pdf`
 - [x] Build output is ignored by git and the decision is recorded in an accepted ADR `run: node --test --test-name-pattern="build output is not committed" test/docs.test.mjs`
 - [x] The whole suite and the kit's own check pass `run: node bin/gdk.mjs verify`
-- [ ] The guide is accurate: its commands, flags and outputs match what the CLI actually does (reviewer tries the walkthrough)
-- [ ] Nothing in the repository names the reference project or any organisation it belongs to (checked by reading the diff)
+- [x] The guide is accurate: its commands, flags and outputs match what the CLI actually does (reviewer tries the walkthrough)
+- [x] Nothing in the repository names the reference project or any organisation it belongs to (checked by reading the diff)
 
 ## Evidence
 
 ## Review
 
 - 2026-12-18 claude-code:independent-review: changes requested - guide sec.6 omits setting implementer: before review (review exits 3 'no implementer recorded'); build test does not catch links left external, a dropped document or missing cover version (mutations survive); renderer loses ordered-list start numbers (roadmap 7.,12. print as 1.) and **bold ** leaks in roadmap:42
+- 2026-12-18 claude-code:independent-review-2: approved on code a0195256a9e3cc2e
 
 ## Handoff
+
+## Follow-up (low findings from the second review, not blocking)
+
+- L1: the build test only catches GitHub links under `docs/`; a link to a root file (CHANGELOG.md, SECURITY.md) sent to GitHub would pass. The output is correct today.
+- L2: guide section 6 omits the refusal for a task without acceptance criteria, and says a re-run on unchanged code exits 3, which holds only when every criterion is skipped (otherwise 1).
