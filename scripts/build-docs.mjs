@@ -67,18 +67,15 @@ export function headingSlugs(md) {
 }
 
 function inline(text, link) {
-  // Code spans first: their content is literal.
-  return text
-    .split(/(`[^`]*`)/)
-    .map((part, i) => {
-      if (i % 2) return `<code>${escapeHtml(part.slice(1, -1))}</code>`;
-      let s = escapeHtml(part);
-      s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, href) => `<a href="${escapeAttr(link(href.replace(/&amp;/g, '&')))}">${label}</a>`);
-      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, '$1<em>$2</em>');
-      return s;
-    })
-    .join('');
+  // Code spans are literal: swap them for placeholders, format the rest, then put them back,
+  // so emphasis and links may still wrap code ("**the `gdk init` command**").
+  const codes = [];
+  let s = text.replace(/`([^`]*)`/g, (all, code) => `\u0000${codes.push(`<code>${escapeHtml(code)}</code>`) - 1}\u0000`);
+  s = escapeHtml(s);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (all, label, href) => `<a href="${escapeAttr(link(href.replace(/&amp;/g, '&')))}">${label}</a>`);
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, '$1<em>$2</em>');
+  return s.replace(/\u0000(\d+)\u0000/g, (all, i) => codes[Number(i)]);
 }
 
 const splitRow = (line) => {
@@ -113,7 +110,8 @@ function renderList(lines, link, ids) {
       return `<li>${inline(first, link)}${more ? `\n${more}` : ''}</li>`;
     })
     .join('\n');
-  return ordered ? `<ol>\n${body}\n</ol>` : `<ul>\n${body}\n</ul>`;
+  const start = ordered ? Number.parseInt(LIST_ITEM.exec(lines[0])[2], 10) : 1;
+  return ordered ? `<ol${start !== 1 ? ` start="${start}"` : ''}>\n${body}\n</ol>` : `<ul>\n${body}\n</ul>`;
 }
 
 function renderBlocks(md, link, ids) {

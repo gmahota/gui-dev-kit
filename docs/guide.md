@@ -138,7 +138,7 @@ The kit runs each command, ticks or unticks the box from the result, and stores 
 - If the same error comes back after a change, it says so: the change did not reach the cause.
 - After 5 failed attempts (`delivery.maxAttempts` in `gdk.json`) the task becomes `blocked` and the reason is written into it. Stop, and decide what to do. To continue, set `status: doing` in the file; that starts a fresh budget, and the history is kept.
 
-**Hand over.** When every executable criterion passes, set `status: review` and give the task to someone else: another person, another agent, or a fresh agent session that did not write the code.
+**Hand over.** When every executable criterion passes, make sure `implementer:` in the task's header names who did the work (for example `implementer: claude-code` or `implementer: human:joao`), set `status: review`, and give the task to someone else: another person, another agent, or a fresh agent session that did not write the code.
 
 **Review.** The reviewer checks the manual criteria, ticks them, and runs:
 
@@ -146,7 +146,7 @@ The kit runs each command, ticks or unticks the box from the result, and stores 
 gdk task review 1 --by human:ana
 ```
 
-It refuses if the reviewer is the implementer, if any executable criterion has no passing run on the *current* code, or if a manual criterion is unticked. On approval the task is `done`, with the reviewer and the code fingerprint recorded. To send it back instead:
+It refuses if the task is not in `review`, if no implementer is recorded, if the reviewer is the implementer, if any executable criterion has no passing run on the *current* code, or if a manual criterion is unticked. On approval the task is `done`, with the reviewer and the code fingerprint recorded. To send it back instead:
 
 ```
 gdk task review 1 --by human:ana --changes "error message is unclear on mobile"
@@ -260,10 +260,12 @@ The guard warns agents before risky commands (printing secrets, installing packa
 
 ## 14. Command reference
 
+Every command also exits with 2 on wrong usage, a missing or invalid `gdk.json`, or (for `status` and `sync`) a project pinned to a different kit version. The table lists the other codes.
+
 | Command | Purpose | Exit codes |
 |---|---|---|
-| `gdk init [dir] [--name N] [--type T] [--level L] [--ecosystems a,b] [--modules a,b]` | Start governing a project | 0 ok, 2 already initialised or invalid |
-| `gdk check [--json] [--verbose]` | Verify the project against its level, offline | 0 pass, 1 failures, 2 bad manifest |
+| `gdk init [dir] [--name N] [--type T] [--level L] [--ecosystems a,b] [--modules a,b]` | Start governing a project | 0 ok, 2 already initialised |
+| `gdk check [--json] [--verbose]` | Verify the project against its level, offline | 0 pass, 1 failures |
 | `gdk verify [--install] [--only a,b]` | Run declared quality commands in order | 0 pass, 1 a command failed |
 | `gdk status` | Show what sync would change | 0, or 1 if there are conflicts |
 | `gdk sync [--force] [--prune]` | Apply kit-owned files | 0, or 1 if conflicts remain |
@@ -272,8 +274,8 @@ The guard warns agents before risky commands (printing secrets, installing packa
 | `gdk new <task\|spec\|prd\|adr\|learning> "<title>"` | Create a numbered record | 0 |
 | `gdk tasks` | Tasks by status | 0 |
 | `gdk next` | Resume summary, at most 12 lines | 0 |
-| `gdk task run <id> [--force "<reason>"]` | Run `run:` criteria, record evidence | 0 pass, 1 fail, 2 usage, 3 refused, 4 blocked |
-| `gdk task review <id> --by <who> [--changes "<note>"]` | Approve or send back | 0 approved, 1 sent back, 2 usage, 3 refused |
+| `gdk task run <id> [--force "<reason>"]` | Run `run:` criteria, record evidence | 0 pass, 1 fail, 3 refused, 4 blocked |
+| `gdk task review <id> --by <who> [--changes "<note>"]` | Approve or send back | 0 approved, 1 sent back, 3 refused |
 | `gdk deps assess <name[@version]> [--ecosystem npm\|pypi] [--json]` | Look before adding a dependency | 0 ok or review, 1 blocked |
 | `gdk deps audit [--since <ref>]` | Age-check locked versions | 0 ok, 1 inside the cooldown |
 | `gdk policy` | Print the level and check matrix | 0 |

@@ -75,25 +75,48 @@ test('renderer: block and inline Markdown, escaping', () => {
   assert.match(html, /<blockquote>\s*<p>quoted<\/p>\s*<\/blockquote>/);
   assert.ok(!html.includes('a comment'), 'HTML comments are dropped');
   assert.match(html, /<hr>/);
+
+  const nested = renderMarkdown('1. outer\n   1. inner a\n   2. inner b\n2. next\n\n## Later\n\n7. seventh\n8. eighth');
+  assert.match(nested, /<ol>\n<li>outer\n<ol>\n<li>inner a<\/li>\n<li>inner b<\/li>\n<\/ol><\/li>\n<li>next<\/li>\n<\/ol>/, 'nested ordered list');
+  assert.match(nested, /<ol start="7">/, 'a list keeps its first number');
+  assert.equal(renderMarkdown('**the `gdk init` command**'), '<p><strong>the <code>gdk init</code> command</strong></p>');
+  assert.equal(renderMarkdown('`**not bold**`'), '<p><code>**not bold**</code></p>');
 });
 
 test('build: one self-contained document with cover, contents, every doc in order, internal links', () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'gdk-docs-'));
   const { html: file } = build({ outDir: out });
   const html = fs.readFileSync(file, 'utf8');
-  assert.match(html, new RegExp(`<section class="cover">[\\s\\S]*${KIT_VERSION.replace(/\./g, '\\.')}`));
+
+  const cover = /<section class="cover">([\s\S]*?)<\/section>/.exec(html)?.[1] ?? '';
+  assert.ok(cover.includes(`<dd>${KIT_VERSION}</dd>`), 'the cover shows the version');
   assert.match(html, /<nav class="toc">/);
+
+  // Every document, from an independent list rather than DOCS itself.
+  const expected = ['README.md', 'CHANGELOG.md', 'SECURITY.md', ...fs.readdirSync(path.join(KIT_ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`), ...fs.readdirSync(path.join(KIT_ROOT, 'docs/adr')).filter((f) => f.endsWith('.md')).map((f) => `docs/adr/${f}`)];
+  for (const f of expected) assert.ok(html.includes(`<section class="doc" id="${anchorFor(f)}">`), `${f} is not in the built document`);
   let last = -1;
   for (const d of DOCS) {
     const at = html.indexOf(`<section class="doc" id="${anchorFor(d.file)}">`);
-    assert.ok(at > last, `${d.file} missing or out of order`);
+    assert.ok(at > last, `${d.file} out of order`);
     last = at;
     assert.ok(html.includes(`href="#${anchorFor(d.file)}"`), `${d.file} not in the table of contents`);
   }
-  assert.ok(!/href="[^"#:]+\.md/.test(html), 'a link to a .md file was not rewritten to an anchor');
+
+  // Links between documents become anchors, including the heading part.
+  const readme = /<section class="doc" id="readme">([\s\S]*?)<\/section>/.exec(html)[1];
+  assert.match(readme, /<a href="#docs-guide">User guide<\/a>/, 'a link to another document becomes its anchor');
+  const guide = /<section class="doc" id="docs-guide">([\s\S]*?)<\/section>/.exec(html)[1];
+  assert.match(guide, /href="#docs-maturity-levels--waivers"/, 'a link to a heading in another document keeps the heading');
+  assert.match(guide, /href="#docs-guide--9-keep-the-kit-up-to-date"/, 'a link to a heading in the same document stays inside it');
+  assert.ok(!html.includes(`${'https://github.com/gmahota/gui-dev-kit'}/blob/main/docs/`), 'no link to a built document points to GitHub');
+  assert.ok(!/href="[^"#:]+\.md/.test(html), 'a link to a .md file was not rewritten');
+  for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${m[1]}"`), `dangling internal link #${m[1]}`);
+
   assert.ok(!/<(?:link|script)\b[^>]*(?:src|href)=/.test(html), 'no external resources');
   assert.match(html, /@page\s*\{[^}]*size:\s*A4/);
-  for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${m[1]}"`), `dangling internal link #${m[1]}`);
+  const body = html.slice(html.indexOf('<body>')).replace(/<pre>[\s\S]*?<\/pre>|<code>[\s\S]*?<\/code>/g, '');
+  for (const leak of ['**', '](', '|---', '&lt;!--', '`']) assert.ok(!body.includes(leak), `Markdown leaked into the output: ${leak}`);
 });
 
 test('build output is not committed, and the decision is an accepted ADR', () => {
