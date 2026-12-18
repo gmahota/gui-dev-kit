@@ -1,11 +1,12 @@
 ---
 id: 0004
 title: Claude Code plugin and marketplace
-status: review
+status: done
 created: 2026-12-18
 spec:
 implementer: claude-code
-reviewer:
+reviewer: claude-code:independent-review-2
+reviewed: 0d63b471eab01042
 ---
 
 # 0004 · Claude Code plugin and marketplace
@@ -33,8 +34,8 @@ Make the repository installable as a Claude Code plugin from its own marketplace
 - [x] The launcher on the plugin's PATH runs the CLI from any directory `run: node --test --test-name-pattern="launcher" test/plugin.test.mjs`
 - [x] Claude Code's own validator accepts the marketplace and the plugin with no errors `run: claude plugin validate .` (one warning is expected and accepted: the repository's CLAUDE.md is for contributors to the kit, not plugin context; `--strict` would turn it into a failure)
 - [x] The whole suite and the kit's own check pass `run: node bin/gdk.mjs verify`
-- [ ] Installed from a local marketplace in a real Claude Code session, the skills and agent are listed and `gdk --version` works through the Bash tool
-- [ ] The guide explains how to install, update and remove the plugin, and the docs name no reference project or organisation
+- [x] Installed from a local marketplace in a real Claude Code session, the skills and agent are listed and `gdk --version` works through the Bash tool
+- [x] The guide explains how to install, update and remove the plugin, and the docs name no reference project or organisation
 
 ## Evidence
 
@@ -51,6 +52,7 @@ Implementer's notes on the manual criteria (for the reviewer to confirm, not a s
 
 <!-- "gdk task review 0004 --by <actor>" by a different person, agent or fresh session. It appends the verdict here. -->
 - 2026-12-18 claude-code:independent-review: changes requested - guide.md:36 says the reviewer agent cannot create files and only ticks boxes, but it has Bash (can create/modify any file) and its own step 3 tells it to mutate implementation lines; fix the claim. Low: test regex lets invalid subcommands (gdk task approve) pass; upgrade skill path /CHANGELOG.md should be ${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md
+- 2026-12-18 claude-code:independent-review-2: approved on code 0d63b471eab01042
 
 ## Handoff
 
