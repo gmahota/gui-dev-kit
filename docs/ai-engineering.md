@@ -23,13 +23,43 @@ The three are separate activities and, from `production`, separate actors:
 
 Identify actors consistently, for example `claude-code`, `codex`, `human:<name>`. This is an attestation, not proof of identity; its value is that skipping review becomes a visible, checked omission instead of a silent one.
 
+## The evidence loop
+
+An agent that reports "all tests pass" may be right, wrong, or describing a run on code it has since changed. So for every criterion a command can check, the agent does not report at all: the kit observes.
+
+```markdown
+- [ ] rejects an expired token with 401 `run: npm test -- auth/expired`
+- [ ] error message is understandable to a non-developer
+```
+
+| Step | Command | What the kit does |
+|---|---|---|
+| Before implementing | `gdk task run 12` | Runs each `run:` criterion. They should fail now: a check that never failed proves little (`work.red-first`). |
+| After each change | `gdk task run 12` | Runs them again, ticks or unticks the boxes from the exit codes, records every run in `.gdk/evidence/0012.json` with a fingerprint of the code and a normalised error signature. |
+| Nothing changed | `gdk task run 12` | Refuses to re-run a failure on the same code (exit 3). `--force "<reason>"` overrides and keeps the reason. |
+| Same error again | | Says so: the last change did not touch the cause. |
+| Budget spent | | After `delivery.maxAttempts` failed attempts (default 5) the task becomes `blocked`, with the reason in the task. The agent stops and reports; a human decides, and unblocks by setting `status: doing`, which starts a fresh budget (earlier attempts stay on record). |
+| Hand over | status `review` | Manual criteria are left for the reviewer. |
+| Review | `gdk task review 12 --by human:ana` | Only for a task in `review`. Refuses the implementer, any criterion without a passing run on the *current* code, and unticked manual criteria. On approval writes `reviewer`, `reviewed: <fingerprint>` and `status: done`. |
+
+Exit codes are stable (0 pass, 1 fail, 2 usage, 3 refused, 4 blocked), so any agent, script or CI job can drive the loop. Criterion commands pass through the guard before running, because nobody is asked: a command the guard would refuse or ask about is not run. Recorded output is redacted.
+
+What this does not prove:
+
+- That the criteria are the right ones, or that the reviewer looked carefully. Writing good criteria is the plan's job; judging them is the reviewer's.
+- That a command tests anything. A test filter that matches no test can exit 0 (some runners do). Running criteria before implementing exposes this: such a criterion never fails, and `work.red-first` points at it. Prefer commands that fail when nothing ran.
+- That the records are untouched. The evidence file and the `--by` name are trusted like any other file in the repository: changing a criterion's command discards its old evidence, and a hand-edited ledger is visible only in the diff. Review the diff of `.gdk/evidence/` and of the criteria like code.
+
+Deliberately left out: an agent-specific hook that keeps the agent working until every task is done. It is convenient, but it ties the loop to one vendor's hook semantics, and the stop rules above already give any agent a deterministic answer to "should I continue?".
+
 ## Continuity between sessions and agents
 
 There is no hidden memory to depend on. State lives in files any agent can read:
 
 | Need | Where |
 |---|---|
-| What is in progress, and what is next | The task file's *Handoff* section; `gdk tasks` |
+| What is in progress, and what is next | `gdk next` (run it first in every session); the task file's *Handoff* section |
+| What was verified, on which code | `.gdk/evidence/` |
 | Why something is the way it is | `docs/adr/` |
 | What was learned the hard way | `docs/learnings/` |
 | What the rules are | `AGENTS.md`, `gdk.json` |

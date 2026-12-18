@@ -1,5 +1,5 @@
 {
-  "kitVersion": "0.1.0",
+  "kitVersion": "0.2.0",
   "files": {
     ".claude/settings.json": {
       "mode": "seeded"
@@ -23,7 +23,7 @@
     },
     "AGENTS.md": {
       "mode": "block",
-      "sha256": "a31260ad9040e9835f482cfcb3fc4e9e3f19fc0b7e40e8ee3b9af3b474e51e6b"
+      "sha256": "d8b811e7b0ea9e9daea34f671134950629ac5358e3758725ca9544904e41dee6"
     },
     "CLAUDE.md": {
       "mode": "managed",

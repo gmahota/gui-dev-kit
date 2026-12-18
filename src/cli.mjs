@@ -6,6 +6,7 @@ import { audit, changedPackages, fetchFacts, judge } from './deps.mjs';
 import { COMMAND_SLOTS, MANIFEST, MODULES, TYPES, defaultManifest, detectEcosystems, detectNodePackageManager, loadManifest, validateManifest } from './manifest.mjs';
 import { policyMarkdown } from './policy.mjs';
 import { apply } from './sync.mjs';
+import { nextSummary, reviewTask, runTask } from './delivery.mjs';
 import { KIT_ROOT, KIT_VERSION, LEVELS, color, exists, fill, git, read, slugify, today, write } from './util.mjs';
 
 const HELP = `gui-dev-kit ${KIT_VERSION} - engineering rules that adapt to a project's maturity, and verify themselves
@@ -21,6 +22,11 @@ const HELP = `gui-dev-kit ${KIT_VERSION} - engineering rules that adapt to a pro
   gdk level <level>           change maturity level and see what it now requires
   gdk new <task|spec|prd|adr|learning> "<title>"
   gdk tasks                   list tasks by status
+  gdk next                    where things stand: in progress, awaiting review, blocked, next
+  gdk task run <id> [--force "<reason>"]
+                              run the task's \`run:\` criteria, record evidence, tick the boxes
+  gdk task review <id> --by <actor> [--changes "<note>"]
+                              approve (only on verified code) or send back
   gdk deps assess <name[@version]> [--ecosystem npm|pypi]
   gdk deps audit [--since <git-ref>]   age-check locked versions (new since ref, or all)
   gdk policy                  print the level/check matrix
@@ -295,6 +301,22 @@ export async function main(argv) {
         return cmdLevel(root, pos);
       case 'new':
         return cmdNew(root, pos);
+      case 'next': {
+        const m = project(root);
+        if (!m) return 2;
+        for (const l of nextSummary(root, records(makeContext(root, m), 'task'))) out(l);
+        return 0;
+      }
+      case 'task': {
+        const m = project(root);
+        if (!m) return 2;
+        const [verb, id] = pos;
+        if (!id || !['run', 'review'].includes(verb)) return fail('usage: gdk task run <id> [--force "<reason>"]  |  gdk task review <id> --by <actor> [--changes "<note>"]');
+        if (opt.force === true || opt.changes === true) return fail('--force and --changes need a reason in quotes');
+        const r = verb === 'run' ? runTask(root, m, id, { force: opt.force ?? null }) : reviewTask(root, id, { by: typeof opt.by === 'string' ? opt.by : null, changes: opt.changes ?? null });
+        for (const l of r.lines) out(l);
+        return r.code;
+      }
       case 'tasks':
         return cmdTasks(root);
       case 'deps':

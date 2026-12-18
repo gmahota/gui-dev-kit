@@ -219,6 +219,15 @@ test('generated workflows obey the rules the kit enforces on others', () => {
   for (const ref of Object.values(ACTIONS)) assert.match(ref, /^[\w.-]+\/[\w./-]+@[0-9a-f]{40} # v\d/);
 });
 
+test('advisory first: checks added after 0.1.0 are never required in the version that introduces them', () => {
+  const introduced = { '0.2.0': ['work.evidence', 'work.red-first', 'work.blocked'] };
+  for (const id of introduced[KIT_VERSION] ?? []) {
+    const c = CHECKS.find((x) => x.id === id);
+    assert.ok(c, `${id} missing`);
+    assert.equal(c.error, undefined, `${id} must be advisory in ${KIT_VERSION}`);
+  }
+});
+
 test('docs cannot drift from the code', () => {
   const levels = read(KIT_ROOT, 'docs/maturity-levels.md');
   assert.ok(levels.includes(policyMarkdown(CHECKS)), 'docs/maturity-levels.md is stale: paste the output of "gdk policy" between the markers');

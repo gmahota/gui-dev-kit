@@ -21,7 +21,9 @@ Enforcement, strongest first:
 Work is finished when its checks have run and passed, not when someone says so. Report real output; say plainly what failed or was not run.
 
 *Why:* the most expensive defects are the ones reported as done.
-*Enforced by:* CI runs `gdk check` and `gdk verify`; `quality.commands` requires the commands to exist; `ci.present` requires a pipeline from `mvp`. Honest reporting itself is judgement.
+A criterion a command can check carries that command (`run:`), and the kit, not the author, decides whether it holds: `gdk task run` executes it and records the result against a fingerprint of the code. A check that has never been seen failing proves little, so criteria are run before the work starts. When a task keeps failing, the honest move is to stop and say so: after the attempt budget the task becomes `blocked` with the reason written down, for a human to decide.
+
+*Enforced by:* CI runs `gdk check` and `gdk verify`; `quality.commands` requires the commands to exist; `ci.present` requires a pipeline from `mvp`; `work.evidence` (a ticked executable criterion needs a passing recorded run), `work.red-first`, `work.blocked`. Honest reporting itself is judgement.
 
 ## C2 Stay inside the task
 
@@ -65,7 +67,7 @@ Intent comes before code: a task with acceptance criteria for non-trivial work, 
 
 Whoever implemented a change does not get to declare it correct. Review is done by a different human, a different agent, or a fresh session with no memory of the implementation, against the acceptance criteria and with evidence.
 
-*Enforced by:* `work.independent-review` (a finished task must name a reviewer different from the implementer). The quality of the review is judgement.
+*Enforced by:* `work.independent-review` (a finished task must name a reviewer different from the implementer); `gdk task review` refuses the implementer as reviewer, refuses evidence recorded on other code, and binds the approval to the fingerprint it verified, which `work.evidence` checks. The quality of the review is judgement.
 
 ## C9 Claims are grounded
 

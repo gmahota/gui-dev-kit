@@ -22,17 +22,21 @@ reviewer:
 ## Acceptance criteria
 
 <!-- Observable and checkable. The task is not ready to start without at least one.
-     It is not done while any box is unchecked. -->
+     It is not done while any box is unchecked.
+     When a command can check a criterion, end it with `run: <command>` (exit 0 means it holds):
+     "gdk task run {{id}}" then runs it and ticks the box; nobody ticks it by hand.
+     Run the criteria once before implementing: a check that never failed proves little.
+     Criteria without a command are manual and are attested by the reviewer. -->
 
 - [ ] 
 
 ## Evidence
 
-<!-- Filled by the implementer: commands run and their real output, per criterion. -->
+<!-- Executable criteria: recorded automatically in .gdk/evidence/. Manual criteria: what you did and saw. -->
 
 ## Review
 
-<!-- Filled by a different person, agent or fresh session: verdict per criterion, and how it was verified. -->
+<!-- "gdk task review {{id}} --by <actor>" by a different person, agent or fresh session. It appends the verdict here. -->
 
 ## Handoff
 

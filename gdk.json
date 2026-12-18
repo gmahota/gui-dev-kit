@@ -1,7 +1,7 @@
 {
   "kit": {
-    "version": "0.1.0",
-    "ref": "f65c0859c167d5e1dc29d8e605a48312209d29f7"
+    "version": "0.2.0",
+    "ref": "10d6ce9f94ea39e2be4241c5031d212f44e32425"
   },
   "project": {
     "name": "gui-dev-kit",
