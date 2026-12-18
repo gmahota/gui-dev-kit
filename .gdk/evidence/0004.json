@@ -1,0 +1,145 @@
+{
+  "task": "0004",
+  "attempts": [
+    {
+      "at": "2026-12-18T12:58:51.867Z",
+      "fingerprint": "7ecc559ceb5a7824",
+      "failed": 5
+    }
+  ],
+  "criteria": {
+    "6aa8e7bbf9": {
+      "text": "Manifest and marketplace are consistent: names match, plugin version equals the package version, marketplace source is the repository root",
+      "command": "node --test --test-name-pattern=\"manifest\" test/plugin.test.mjs",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:58:26.109Z",
+          "fingerprint": "7ecc559ceb5a7824",
+          "exit": 1,
+          "signature": "5f6ab6cc0c69",
+          "tail": "✖ manifest: plugin and marketplace are consistent with the package (1.1363ms)\n  Error: ENOENT: no such file or directory, open 'C:\\GMM\\source\\gui-dev-kit\\.claude-plugin\\plugin.json'\n      at Object.readFileSync (node:fs:627:20)\n      at json (file:///C:/GMM/source/gui-dev-kit/test/plugin.test.mjs:9:37)\n      at TestContext.<anonymous> (file:///C:/GMM/source/gui-dev-kit/test/plugin.test.mjs:28:18)\n      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)\n      at Test.run (node:internal/test_runner/test:1447:25)\n      at Test.start (node:internal/test_runner/test:1307:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    errno: -4058,\n    code: 'ENOENT',\n    syscall: 'open',\n    path: 'C:\\\\GMM\\\\source\\\\gui-dev-kit\\\\.claude-plugin\\\\plugin.json'\n  }\n"
+        },
+        {
+          "at": "2026-12-18T13:07:28.338Z",
+          "fingerprint": "4b84044708fa0115",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ manifest: plugin and marketplace are consistent with the package (3.866ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 277.0078\n"
+        },
+        {
+          "at": "2026-12-18T13:15:26.868Z",
+          "fingerprint": "0d63b471eab01042",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ manifest: plugin and marketplace are consistent with the package (3.0095ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 305.5007\n"
+        }
+      ]
+    },
+    "81d8a6d387": {
+      "text": "Every skill and agent has valid frontmatter, and every `gdk` command they mention exists in the CLI help",
+      "command": "node --test --test-name-pattern=\"skills|agent\" test/plugin.test.mjs",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:58:26.569Z",
+          "fingerprint": "7ecc559ceb5a7824",
+          "exit": 1,
+          "signature": "5b7dd07c0367",
+          "tail": "  Error: ENOENT: no such file or directory, open 'C:\\GMM\\source\\gui-dev-kit\\agents\\reviewer.md'\n      at Object.readFileSync (node:fs:627:20)\n      at TestContext.<anonymous> (file:///C:/GMM/source/gui-dev-kit/test/plugin.test.mjs:61:43)\n      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)\n      at Test.run (node:internal/test_runner/test:1447:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)\n      at Test.postRun (node:internal/test_runner/test:1587:19)\n      at Test.run (node:internal/test_runner/test:1512:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    errno: -4058,\n    code: 'ENOENT',\n    syscall: 'open',\n    path: 'C:\\\\GMM\\\\source\\\\gui-dev-kit\\\\agents\\\\reviewer.md'\n  }\n"
+        },
+        {
+          "at": "2026-12-18T13:07:29.357Z",
+          "fingerprint": "4b84044708fa0115",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ skills: valid front matter, real commands, existing files (223.3352ms)\n✔ agent: the reviewer is independent and cannot rewrite the code (205.967ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 707.7479\n"
+        },
+        {
+          "at": "2026-12-18T13:15:27.884Z",
+          "fingerprint": "0d63b471eab01042",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ skills: valid front matter, real commands, existing files (238.3368ms)\n✔ agent: the reviewer has no Write, NotebookEdit or Agent tool, and records its verdict (217.5868ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 705.4865\n"
+        }
+      ]
+    },
+    "97ab318d72": {
+      "text": "The launcher on the plugin's PATH runs the CLI from any directory",
+      "command": "node --test --test-name-pattern=\"launcher\" test/plugin.test.mjs",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:58:27.231Z",
+          "fingerprint": "7ecc559ceb5a7824",
+          "exit": 1,
+          "signature": "db076c399c2e",
+          "tail": "test at test\\plugin.test.mjs:71:1\n✖ launcher: bin/gdk runs the CLI from any directory (171.575ms)\n  Error: ENOENT: no such file or directory, open 'C:\\GMM\\source\\gui-dev-kit\\bin\\gdk'\n      at Object.readFileSync (node:fs:627:20)\n      at TestContext.<anonymous> (file:///C:/GMM/source/gui-dev-kit/test/plugin.test.mjs:75:16)\n      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)\n      at Test.run (node:internal/test_runner/test:1447:25)\n      at Test.start (node:internal/test_runner/test:1307:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    errno: -4058,\n    code: 'ENOENT',\n    syscall: 'open',\n    path: 'C:\\\\GMM\\\\source\\\\gui-dev-kit\\\\bin\\\\gdk'\n  }\n"
+        },
+        {
+          "at": "2026-12-18T13:07:30.665Z",
+          "fingerprint": "4b84044708fa0115",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ launcher: bin/gdk runs the CLI from any directory (857.6396ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1055.7565\n"
+        },
+        {
+          "at": "2026-12-18T13:15:31.861Z",
+          "fingerprint": "0d63b471eab01042",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ launcher: bin/gdk runs the CLI from any directory (3420.0102ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3679.6556\n"
+        }
+      ]
+    },
+    "fa214fdfc5": {
+      "text": "The whole suite and the kit's own check pass",
+      "command": "node bin/gdk.mjs verify",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:58:51.866Z",
+          "fingerprint": "7ecc559ceb5a7824",
+          "exit": 1,
+          "signature": "5b73ca6c6519",
+          "tail": "      at TestContext.<anonymous> (file:///C:/GMM/source/gui-dev-kit/test/plugin.test.mjs:75:16)\n      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)\n      at Test.run (node:internal/test_runner/test:1447:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1019:18)\n      at Test.postRun (node:internal/test_runner/test:1587:19)\n      at Test.run (node:internal/test_runner/test:1512:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {\n    errno: -4058,\n    code: 'ENOENT',\n    syscall: 'open',\n    path: 'C:\\\\GMM\\\\source\\\\gui-dev-kit\\\\bin\\\\gdk'\n  }\n\ntest failed (exit 1). Passed before it: lint. Not run: none.\n"
+        },
+        {
+          "at": "2026-12-18T13:07:52.921Z",
+          "fingerprint": "4b84044708fa0115",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ manifest: plugin and marketplace are consistent with the package (3.5026ms)\n✔ skills: valid front matter, real commands, existing files (262.6854ms)\n✔ agent: the reviewer is independent and cannot rewrite the code (238.1055ms)\n✔ launcher: bin/gdk runs the CLI from any directory (815.2693ms)\nℹ tests 108\nℹ suites 0\nℹ pass 108\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 16359.0866\n\nverified: lint, test\n"
+        },
+        {
+          "at": "2026-12-18T13:16:17.938Z",
+          "fingerprint": "0d63b471eab01042",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ manifest: plugin and marketplace are consistent with the package (4.7356ms)\n✔ skills: valid front matter, real commands, existing files (473.0405ms)\n✔ agent: the reviewer has no Write, NotebookEdit or Agent tool, and records its verdict (422.8032ms)\n✔ launcher: bin/gdk runs the CLI from any directory (7336.1017ms)\nℹ tests 108\nℹ suites 0\nℹ pass 108\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 31526.0727\n\nverified: lint, test\n"
+        }
+      ]
+    },
+    "f532456f4c": {
+      "text": "Claude Code's own validator accepts the marketplace and the plugin with no errors  (one warning is expected and accepted: the repository's CLAUDE.md is for contributors to the kit, not plugin context; `--strict` would turn it into a failure)",
+      "command": "claude plugin validate .",
+      "everFailed": false,
+      "runs": [
+        {
+          "at": "2026-12-18T13:07:31.952Z",
+          "fingerprint": "4b84044708fa0115",
+          "exit": 0,
+          "signature": null,
+          "tail": "⚠ Found 1 plugin directory warning:\n\n  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\n    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\n\nAbout these checks:\n\n  ❯ This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.\n\nThese plugin directory checks do not change the result below.\n\nThe directory also runs a safety scan and a policy review that this command does not.\n\n✔ Validation passed with warnings\n"
+        },
+        {
+          "at": "2026-12-18T13:15:33.839Z",
+          "fingerprint": "0d63b471eab01042",
+          "exit": 0,
+          "signature": null,
+          "tail": "⚠ Found 1 plugin directory warning:\n\n  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\n    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\n\nAbout these checks:\n\n  ❯ This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.\n\nThese plugin directory checks do not change the result below.\n\nThe directory also runs a safety scan and a policy review that this command does not.\n\n✔ Validation passed with warnings\n"
+        }
+      ]
+    }
+  }
+}

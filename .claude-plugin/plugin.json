@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "gui-dev-kit",
+  "displayName": "GUI Dev Kit",
+  "version": "0.2.0",
+  "description": "Engineering rules that adapt to a project's maturity and verify themselves: the gdk CLI on the agent's PATH, skills for setting up a project, delivering a task with executable acceptance criteria, independent review, dependency checks and kit upgrades.",
+  "author": {
+    "name": "gmahota",
+    "url": "https://github.com/gmahota"
+  },
+  "homepage": "https://github.com/gmahota/gui-dev-kit",
+  "repository": "https://github.com/gmahota/gui-dev-kit",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "governance",
+    "quality-gates",
+    "supply-chain",
+    "acceptance-criteria",
+    "code-review"
+  ],
+  "network": {
+    "hosts": [
+      "registry.npmjs.org",
+      "api.npmjs.org",
+      "pypi.org"
+    ]
+  }
+}

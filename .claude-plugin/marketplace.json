@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "gui-dev-kit",
+  "owner": { "name": "gmahota", "url": "https://github.com/gmahota" },
+  "description": "The GUI Dev Kit plugin, served from its own repository.",
+  "plugins": [
+    {
+      "name": "gui-dev-kit",
+      "source": "./",
+      "description": "Engineering rules that adapt to a project's maturity and verify themselves.",
+      "category": "development"
+    }
+  ]
+}
