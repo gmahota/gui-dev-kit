@@ -50,6 +50,7 @@ Implementer's notes on the manual criteria (for the reviewer to confirm, not a s
 ## Review
 
 <!-- "gdk task review 0004 --by <actor>" by a different person, agent or fresh session. It appends the verdict here. -->
+- 2026-12-18 claude-code:independent-review: changes requested - guide.md:36 says the reviewer agent cannot create files and only ticks boxes, but it has Bash (can create/modify any file) and its own step 3 tells it to mutate implementation lines; fix the claim. Low: test regex lets invalid subcommands (gdk task approve) pass; upgrade skill path /CHANGELOG.md should be ${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md
 
 ## Handoff
 

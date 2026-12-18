@@ -26,6 +26,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ manifest: plugin and marketplace are consistent with the package (3.866ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 277.0078\n"
+        },
+        {
+          "at": "2026-12-18T13:15:26.868Z",
+          "fingerprint": "0d63b471eab01042",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ manifest: plugin and marketplace are consistent with the package (3.0095ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 305.5007\n"
         }
       ]
     },
@@ -47,6 +54,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ skills: valid front matter, real commands, existing files (223.3352ms)\n✔ agent: the reviewer is independent and cannot rewrite the code (205.967ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 707.7479\n"
+        },
+        {
+          "at": "2026-12-18T13:15:27.884Z",
+          "fingerprint": "0d63b471eab01042",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ skills: valid front matter, real commands, existing files (238.3368ms)\n✔ agent: the reviewer has no Write, NotebookEdit or Agent tool, and records its verdict (217.5868ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 705.4865\n"
         }
       ]
     },
@@ -68,6 +82,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ launcher: bin/gdk runs the CLI from any directory (857.6396ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1055.7565\n"
+        },
+        {
+          "at": "2026-12-18T13:15:31.861Z",
+          "fingerprint": "0d63b471eab01042",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ launcher: bin/gdk runs the CLI from any directory (3420.0102ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3679.6556\n"
         }
       ]
     },
@@ -89,6 +110,13 @@
           "exit": 0,
           "signature": null,
           "tail": "✔ manifest: plugin and marketplace are consistent with the package (3.5026ms)\n✔ skills: valid front matter, real commands, existing files (262.6854ms)\n✔ agent: the reviewer is independent and cannot rewrite the code (238.1055ms)\n✔ launcher: bin/gdk runs the CLI from any directory (815.2693ms)\nℹ tests 108\nℹ suites 0\nℹ pass 108\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 16359.0866\n\nverified: lint, test\n"
+        },
+        {
+          "at": "2026-12-18T13:16:17.938Z",
+          "fingerprint": "0d63b471eab01042",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ manifest: plugin and marketplace are consistent with the package (4.7356ms)\n✔ skills: valid front matter, real commands, existing files (473.0405ms)\n✔ agent: the reviewer has no Write, NotebookEdit or Agent tool, and records its verdict (422.8032ms)\n✔ launcher: bin/gdk runs the CLI from any directory (7336.1017ms)\nℹ tests 108\nℹ suites 0\nℹ pass 108\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 31526.0727\n\nverified: lint, test\n"
         }
       ]
     },
@@ -100,6 +128,13 @@
         {
           "at": "2026-12-18T13:07:31.952Z",
           "fingerprint": "4b84044708fa0115",
+          "exit": 0,
+          "signature": null,
+          "tail": "⚠ Found 1 plugin directory warning:\n\n  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\n    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\n\nAbout these checks:\n\n  ❯ This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.\n\nThese plugin directory checks do not change the result below.\n\nThe directory also runs a safety scan and a policy review that this command does not.\n\n✔ Validation passed with warnings\n"
+        },
+        {
+          "at": "2026-12-18T13:15:33.839Z",
+          "fingerprint": "0d63b471eab01042",
           "exit": 0,
           "signature": null,
           "tail": "⚠ Found 1 plugin directory warning:\n\n  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.\n    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.\n\nAbout these checks:\n\n  ❯ This folder also holds a marketplace manifest. The plugin directory treats such a folder as a plugin, so these checks cover only the plugin in this folder. To check another plugin that the marketplace lists, run validate on that plugin's folder.\n\nThese plugin directory checks do not change the result below.\n\nThe directory also runs a safety scan and a policy review that this command does not.\n\n✔ Validation passed with warnings\n"
