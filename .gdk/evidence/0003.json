@@ -1,0 +1,208 @@
+{
+  "task": "0003",
+  "attempts": [
+    {
+      "at": "2026-12-18T12:26:28.721Z",
+      "fingerprint": "eceb7d0498d56031",
+      "failed": 7
+    }
+  ],
+  "criteria": {
+    "f7ad45e7b3": {
+      "text": "The guide documents every command the CLI lists in its help",
+      "command": "node --test --test-name-pattern=\"guide covers every command\" test/docs.test.mjs",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:26:07.463Z",
+          "fingerprint": "eceb7d0498d56031",
+          "exit": 1,
+          "signature": "5a71d51d333b",
+          "tail": "ℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 268.4775\n\n✖ failing tests:\n\ntest at test\\docs.test.mjs:1:1\n✖ test\\docs.test.mjs (258.9867ms)\n  'test failed'\n"
+        },
+        {
+          "at": "2026-12-18T12:31:18.370Z",
+          "fingerprint": "53426c16293436e6",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ guide covers every command the CLI lists (189.9215ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 426.8792\n"
+        },
+        {
+          "at": "2026-12-18T12:41:17.602Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ guide covers every command the CLI lists (289.6316ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 645.3943\n"
+        }
+      ]
+    },
+    "45aa1df622": {
+      "text": "Every relative link in the README and docs resolves to an existing file and, where given, an existing heading",
+      "command": "node --test --test-name-pattern=\"links resolve\" test/docs.test.mjs",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:26:07.986Z",
+          "fingerprint": "eceb7d0498d56031",
+          "exit": 1,
+          "signature": "2251516d0756",
+          "tail": "ℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 237.8114\n\n✖ failing tests:\n\ntest at test\\docs.test.mjs:1:1\n✖ test\\docs.test.mjs (227.2336ms)\n  'test failed'\n"
+        },
+        {
+          "at": "2026-12-18T12:31:18.867Z",
+          "fingerprint": "53426c16293436e6",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ links resolve: every relative link in README and docs points to an existing file and heading (22.0519ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 228.828\n"
+        },
+        {
+          "at": "2026-12-18T12:41:18.445Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ links resolve: every relative link in README and docs points to an existing file and heading (32.4668ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 355.4551\n"
+        }
+      ]
+    },
+    "3b48d0266b": {
+      "text": "The Markdown renderer handles headings, lists, tables, code, emphasis and links, and escapes raw HTML",
+      "command": "node --test --test-name-pattern=\"renderer\" test/docs.test.mjs",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:26:08.444Z",
+          "fingerprint": "eceb7d0498d56031",
+          "exit": 1,
+          "signature": "ade4bc476add",
+          "tail": "ℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 205.7306\n\n✖ failing tests:\n\ntest at test\\docs.test.mjs:1:1\n✖ test\\docs.test.mjs (194.4539ms)\n  'test failed'\n"
+        },
+        {
+          "at": "2026-12-18T12:31:19.311Z",
+          "fingerprint": "53426c16293436e6",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ renderer: block and inline Markdown, escaping (3.6975ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 205.8657\n"
+        },
+        {
+          "at": "2026-12-18T12:41:19.138Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ renderer: block and inline Markdown, escaping (3.6738ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 350.6772\n"
+        }
+      ]
+    },
+    "b75a70d28c": {
+      "text": "The build produces one self-contained HTML with a cover showing the version, a table of contents, every document in order, and links between documents turned into internal anchors",
+      "command": "node --test --test-name-pattern=\"build\" test/docs.test.mjs",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:26:08.916Z",
+          "fingerprint": "eceb7d0498d56031",
+          "exit": 1,
+          "signature": "d2cfe8f2fed0",
+          "tail": "ℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 218.9997\n\n✖ failing tests:\n\ntest at test\\docs.test.mjs:1:1\n✖ test\\docs.test.mjs (210.0231ms)\n  'test failed'\n"
+        },
+        {
+          "at": "2026-12-18T12:31:19.954Z",
+          "fingerprint": "53426c16293436e6",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ build: one self-contained document with cover, contents, every doc in order, internal links (203.0916ms)\n✔ build output is not committed, and the decision is an accepted ADR (1.6797ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 395.3036\n"
+        },
+        {
+          "at": "2026-12-18T12:41:19.868Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ build: one self-contained document with cover, contents, every doc in order, internal links (275.5856ms)\n✔ build output is not committed, and the decision is an accepted ADR (1.4524ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 506.7208\n"
+        }
+      ]
+    },
+    "039dde5f31": {
+      "text": "With a Chromium browser available, `--pdf` produces an A4 PDF",
+      "command": "node scripts/build-docs.mjs --pdf --require-pdf",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:26:09.187Z",
+          "fingerprint": "eceb7d0498d56031",
+          "exit": 1,
+          "signature": "a9f606ef2981",
+          "tail": "Error: Cannot find module 'C:\\GMM\\source\\gui-dev-kit\\scripts\\build-docs.mjs'\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1603:15)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1169:10)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at Module._load (node:internal/modules/cjs/loader:1370:5)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\n    at node:internal/main/run_main_module:33:47 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: []\n}\n\nNode.js v26.14.0\n"
+        },
+        {
+          "at": "2026-12-18T12:31:22.327Z",
+          "fingerprint": "53426c16293436e6",
+          "exit": 0,
+          "signature": null,
+          "tail": "html: dist\\gui-dev-kit-docs.html\npdf:  dist\\gui-dev-kit-docs.pdf\n"
+        },
+        {
+          "at": "2026-12-18T12:41:24.899Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "html: dist\\gui-dev-kit-docs.html\npdf:  dist\\gui-dev-kit-docs.pdf\n"
+        }
+      ]
+    },
+    "6a018c29e3": {
+      "text": "Build output is ignored by git and the decision is recorded in an accepted ADR",
+      "command": "node --test --test-name-pattern=\"build output is not committed\" test/docs.test.mjs",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:26:09.813Z",
+          "fingerprint": "eceb7d0498d56031",
+          "exit": 1,
+          "signature": "33b5f576ddf5",
+          "tail": "ℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 223.7047\n\n✖ failing tests:\n\ntest at test\\docs.test.mjs:1:1\n✖ test\\docs.test.mjs (211.4591ms)\n  'test failed'\n"
+        },
+        {
+          "at": "2026-12-18T12:31:22.681Z",
+          "fingerprint": "53426c16293436e6",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ build output is not committed, and the decision is an accepted ADR (3.4918ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 166.0008\n"
+        },
+        {
+          "at": "2026-12-18T12:41:25.282Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ build output is not committed, and the decision is an accepted ADR (2.5858ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 177.9654\n"
+        }
+      ]
+    },
+    "fa214fdfc5": {
+      "text": "The whole suite and the kit's own check pass",
+      "command": "node bin/gdk.mjs verify",
+      "everFailed": true,
+      "runs": [
+        {
+          "at": "2026-12-18T12:26:28.721Z",
+          "fingerprint": "eceb7d0498d56031",
+          "exit": 1,
+          "signature": "e138645bda7f",
+          "tail": "ℹ pass 99\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 14114.5794\n\n✖ failing tests:\n\ntest at test\\docs.test.mjs:1:1\n✖ test\\docs.test.mjs (244.1283ms)\n  'test failed'\n\ntest failed (exit 1). Passed before it: lint. Not run: none.\n"
+        },
+        {
+          "at": "2026-12-18T12:31:42.973Z",
+          "fingerprint": "53426c16293436e6",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ generated workflows obey the rules the kit enforces on others (246.453ms)\n✔ advisory first: checks added after 0.1.0 are never required in the version that introduces them (0.1726ms)\n✔ docs cannot drift from the code (2.3439ms)\n✔ the kit holds itself to its own rules (468.7299ms)\nℹ tests 104\nℹ suites 0\nℹ pass 104\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 16207.7884\n\nverified: lint, test\n"
+        },
+        {
+          "at": "2026-12-18T12:42:00.210Z",
+          "fingerprint": "a0195256a9e3cc2e",
+          "exit": 0,
+          "signature": null,
+          "tail": "✔ generated workflows obey the rules the kit enforces on others (237.221ms)\n✔ advisory first: checks added after 0.1.0 are never required in the version that introduces them (0.3046ms)\n✔ docs cannot drift from the code (3.0914ms)\n✔ the kit holds itself to its own rules (994.8215ms)\nℹ tests 104\nℹ suites 0\nℹ pass 104\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 29887.9607\n\nverified: lint, test\n"
+        }
+      ]
+    }
+  }
+}

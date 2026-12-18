@@ -91,6 +91,7 @@ Kit-owned files are updated by `gdk sync` only while you have not edited them. Y
 
 ## Documentation
 
+- [User guide](docs/guide.md): step by step, from install to production, with a command reference
 - [Constitution](docs/constitution.md): the twelve universal rules and how each is enforced
 - [Maturity levels](docs/maturity-levels.md): what each level requires
 - [Architecture](docs/architecture.md): design decisions, alternatives and trade-offs
@@ -98,6 +99,8 @@ Kit-owned files are updated by `gdk sync` only while you have not edited them. Y
 - [Security and supply chain](docs/security.md): threats, controls, exceptions
 - [Evolution](docs/evolution.md): versioning, updates, the learning loop
 - [Roadmap](docs/roadmap.md): known limits and what comes next
+
+For one file to read offline or print, run `npm run docs` (HTML) or `npm run docs:pdf` (PDF, needs Chrome, Edge or Chromium). It is built from these sources and not committed.
 
 ## Status
 
